@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado 2 · Gestão da Manutenção | UFPel</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #152e3a;
+  --quiet: #435964;
+  --paper: #f7f5ef;
+  --white: #fff;
+  --line: #d9e0df;
+  --accent: #9d3b1b;
+  --hero: #132f3a;
+  --hero-text: #dce8eb;
+  --hint: #fff4e4;
+  --solution: #edf5f1;
+  font: 100%/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; }
+button, textarea, input { font: inherit; }
+button, summary { cursor: pointer; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid #b55a27; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+.skip { position: absolute; top: -10rem; left: 1rem; background: var(--white); padding: .5rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+header { background: var(--hero); color: white; border-bottom: 5px solid #dc8e59; }
+header .wrap { padding-block: 1.35rem 2.5rem; }
+.course { color: var(--hero-text); font-size: .93rem; margin: 0; }
+.eyebrow { color: #ffc295; font-weight: 700; font-size: .81rem; text-transform: uppercase; letter-spacing: .1em; margin: 2rem 0 .35rem; }
+h1, h2, h3, p { margin-block: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 9vw, 4.65rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.04; }
+.lede { color: var(--hero-text); font-size: clamp(1rem, 2.4vw, 1.2rem); margin-top: 1rem; max-width: 37rem; }
+.topline { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.switch { color: white; font-weight: 650; font-size: .94rem; }
+main.wrap { padding-block: 1.7rem 3rem; }
+.controls { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.panel, .question, .sources { border: 1px solid var(--line); border-radius: .85rem; background: var(--white); }
+.panel { padding: 1rem; }
+.panel h2 { font-size: 1rem; margin-bottom: .6rem; }
+.filters { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; }
+.filters button { text-align: left; display: flex; gap: .5rem; justify-content: space-between; align-items: center; padding: .52rem .62rem; border: 1px solid transparent; border-radius: .45rem; background: transparent; font-size: .91rem; }
+.filters button:hover, .filters button[aria-pressed=true] { background: #e7f0ee; border-color: #c6d9d5; }
+.filters button[aria-pressed=true] { font-weight: 720; }
+.filters span { font-variant-numeric: tabular-nums; }
+.tools { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.action { background: var(--white); border: 1px solid #a3b3ba; border-radius: .45rem; padding: .42rem .7rem; font-size: .88rem; font-weight: 670; }
+.action:hover { background: #ecf2f2; }
+#progress { margin-top: .9rem; color: var(--quiet); font-size: .88rem; }
+.section-heading { display: flex; gap: .3rem 1rem; align-items: baseline; flex-wrap: wrap; margin-bottom: .45rem; }
+.section-heading h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+#count, .instructions { color: var(--quiet); font-size: .94rem; }
+.instructions { margin-bottom: 1.1rem; }
+.questions { display: grid; gap: 1rem; }
+.question { padding: clamp(1rem, 3vw, 1.6rem); }
+.meta { display: flex; gap: .3rem .8rem; align-items: center; flex-wrap: wrap; color: var(--quiet); font-size: .83rem; font-weight: 650; }
+.number { color: var(--accent); font-size: 1.03rem; font-variant-numeric: tabular-nums; }
+h3 { font-size: clamp(1.18rem, 3vw, 1.55rem); line-height: 1.24; letter-spacing: -.025em; margin: .18rem 0 .55rem; }
+.prompt { max-width: 48rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 .6rem; min-width: 0; }
+legend { padding: 0; font-size: .88rem; font-weight: 690; margin-bottom: .38rem; }
+.options { display: grid; gap: .35rem; }
+.option { display: grid; grid-template-columns: auto 1.2rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .45rem .68rem; border: 1px solid var(--line); border-radius: .45rem; cursor: pointer; }
+.option:hover { background: #f4f7f7; }
+.option:has(input:checked) { background: #e7f0ee; border-color: #537878; }
+input[type=radio] { accent-color: #285d5a; align-self: start; margin-top: .4em; }
+.response { margin: .95rem 0 .5rem; }
+.response label { display: block; font-weight: 650; font-size: .9rem; margin-bottom: .25rem; }
+textarea, input[inputmode] { border: 1px solid #a3b3ba; border-radius: .45rem; color: var(--ink); background: white; padding: .45rem .65rem; }
+textarea { display: block; width: 100%; min-height: 5rem; resize: vertical; }
+input[inputmode] { width: min(100%, 11rem); }
+.feedback { min-height: 1.5em; margin-top: .3rem; font-size: .88rem; font-weight: 650; }
+.feedback:empty { min-height: 0; margin: 0; }
+.practice { margin-top: .2rem; }
+details { border-radius: .48rem; margin-top: .45rem; }
+details summary { font-weight: 700; padding: .45rem .7rem; min-height: 2.25rem; }
+details[open] summary { border-bottom: 1px solid #1b293323; }
+details .detail-body { padding: .5rem .8rem .75rem; }
+.hint { background: var(--hint); }
+.solution { background: var(--solution); }
+.detail-body ol { margin: .05rem 0 0; padding-left: 1.4rem; }
+.detail-body li + li { margin-top: .35rem; }
+.ref { color: var(--quiet); font-size: .88rem; margin-top: .65rem; }
+figure { margin: .9rem 0; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; }
+figure svg { display: block; width: 100%; max-width: 34rem; margin-inline: auto; height: auto; }
+figcaption { font-weight: 680; font-size: .92rem; }
+.data summary { font-size: .87rem; color: var(--quiet); }
+.data { background: #f4f6f6; }
+table { border-collapse: collapse; font-size: .92rem; margin-inline: .7rem; margin-bottom: .65rem; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: .25rem .65rem; }
+th[scope=row] { font-weight: 550; }
+.sources { padding: 1rem 1.35rem; margin-top: 1.5rem; }
+.sources h2 { font-size: 1.08rem; }
+.sources ul { padding-left: 1.2rem; margin-block: .4rem; }
+.sources p { font-size: .9rem; color: var(--quiet); }
+@media (max-width: 48rem) {
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .filters { flex-direction: row; flex-wrap: wrap; }
+  .filters button { border-color: var(--line); }
+}
+@media print {
+  :root { font-size: 10pt; }
+  body, header { background: white; color: black; }
+  header { border-bottom: 1px solid black; }
+  header .wrap { padding: .3rem 0 .7rem; }
+  header .course, header .eyebrow, header .lede { color: black; }
+  h1 { font-size: 26pt; }
+  .eyebrow { margin-top: .5rem; }
+  .wrap { width: 100%; }
+  main.wrap { padding-top: 1rem; }
+  .controls { display: block; }
+  .panel, .switch, .skip, .practice, .feedback, .question details:not([open]) { display: none; }
+  .question { padding: .65rem; break-inside: avoid; }
+  .question[hidden] { display: none !important; }
+  .option { border-color: transparent; padding: .15rem 0; }
+  textarea, input[inputmode] { border-color: #777; }
+  figure svg { width: 80mm; }
+}
+</style>
+</head>
+<body data-simulado="2">
+<a class="skip" href="#questoes">Pular para as questões</a>
+<header><div class="wrap">
+<div class="topline"><p class="course">UFPel · Centro de Engenharias · Gestão da Manutenção</p>
+<a class="switch" href="index1.html">Ir ao Simulado 1 →</a></div>
+<p class="eyebrow">Professor Alejandro Martins</p>
+<h1>Simulado 2</h1>
+<p class="lede">Confiabilidade, prioridades de melhoria e avaliação de resultados na indústria e nos serviços.</p>
+</div></header>
+<main class="wrap" id="questoes" tabindex="-1">
+<div class="controls">
+<aside class="panel js-only" hidden aria-label="Controles do simulado">
+<h2>Filtrar por assunto</h2>
+<nav class="filters" aria-label="Assuntos"><button type="button" data-topic="" aria-pressed="true">Simulado completo <span>10</span></button><button type="button" data-topic="TPM" aria-pressed="false">TPM <span>3</span></button><button type="button" data-topic="Plano de manutenção" aria-pressed="false">Plano de manutenção <span>2</span></button><button type="button" data-topic="Novas tecnologias" aria-pressed="false">Novas tecnologias <span>3</span></button><button type="button" data-topic="Casos" aria-pressed="false">Casos <span>2</span></button></nav>
+<p id="progress" role="status"></p>
+<div class="tools"><button type="button" class="action" id="print">Imprimir</button><button type="button" class="action" id="reset">Reiniciar</button></div>
+</aside>
+<section aria-labelledby="section-title">
+<div class="section-heading"><h2 id="section-title">Simulado completo</h2><p id="count" role="status">10 questões</p></div>
+<p class="instructions">4 objetivas · 3 de cálculo · 3 abertas. Tente responder primeiro. Abra as dicas se precisar e compare seu raciocínio com a resolução. Nas abertas, use a resposta sugerida para se autoavaliar.</p>
+<div class="questions"><article class="question" id="q01" data-topic="Plano de manutenção" data-answer-type="choice" data-answer="C" aria-labelledby="q01-titulo">
+<div class="meta"><span class="number">Questão 01</span><span>Plano de manutenção</span><span>Objetiva</span></div>
+<h3 id="q01-titulo">Uma falha que fica escondida</h3>
+<p class="prompt">Em uma estação de transferência, o alarme de nível alto só é acionado quando a variável atinge a condição de alarme. O histórico de operação normal apresenta meses sem acionamentos. Qual tarefa ajuda a detectar a indisponibilidade do alarme?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q01" value="A"><span>A.</span><span>Revisar o histórico de acionamentos e dar baixa na OS se estiver vazio.</span></label><label class="option"><input type="radio" name="q01" value="B"><span>B.</span><span>Registrar a leitura de nível em operação normal e usá-la como evidência de funcionamento.</span></label><label class="option"><input type="radio" name="q01" value="C"><span>C.</span><span>Programar uma verificação funcional periódica do alarme conforme procedimento aprovado.</span></label><label class="option"><input type="radio" name="q01" value="D"><span>D.</span><span>Contar o tempo de operação da estação e atualizar o cadastro do alarme.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Considere se a operação normal exige atuação do alarme.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">A tarefa precisa produzir evidência de que o alarme funciona quando solicitado.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>A falta de acionamento em condições normais também é compatível com um alarme inoperante. A falha pode permanecer oculta.</li><li>Um teste funcional periódico, planejado e conduzido conforme procedimento aprovado, verifica a resposta esperada e gera um registro.</li><li>Resposta C. A periodicidade deve considerar as consequências da falha e as orientações aplicáveis.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></p></div></details>
+</article><article class="question" id="q02" data-topic="Plano de manutenção" data-answer-type="number" data-answer="120" data-tolerance="0" aria-labelledby="q02-titulo">
+<div class="meta"><span class="number">Questão 02</span><span>Plano de manutenção</span><span>Cálculo</span></div>
+<h3 id="q02-titulo">A contagem de falhas enganou a reunião?</h3>
+<p class="prompt">A mesma máquina operou 750 h em janeiro e sofreu 5 falhas. Em fevereiro, operou 360 h e sofreu 3 falhas. Use a mesma definição de falha nos dois meses. Calcule o MTBF de fevereiro em horas. No papel, compare com janeiro e interprete o resultado.</p>
+<div class="response"><label for="q02-a">Resultado em h</label><input id="q02-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">O total de falhas precisa ser lido junto com o tempo de operação.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Para cada mês, divida as horas efetivamente operadas pelo número de falhas.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Janeiro: MTBF estimado = 750 ÷ 5 = 150 h.</li><li>Fevereiro: MTBF estimado = 360 ÷ 3 = 120 h.</li><li>A estimativa caiu 30 h. Fevereiro teve menos falhas em menos horas de operação. Antes de mudar o plano, verifique a comparabilidade do regime e examine os modos de falha e a série de outros meses.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></p></div></details>
+</article><article class="question" id="q03" data-topic="TPM" aria-labelledby="q03-titulo">
+<div class="meta"><span class="number">Questão 03</span><span>TPM</span><span>Aberta</span></div>
+<h3 id="q03-titulo">A manutenção entra na compra</h3>
+<p class="prompt">Uma fábrica vai adquirir uma lavadora de peças. Na máquina antiga, a remoção de proteções e a falta de acesso ao ponto de inspeção tornavam a rotina demorada. Como o pilar de controle inicial da TPM levaria esse aprendizado à compra? Proponha dois requisitos verificáveis e uma forma de testá-los antes do aceite.</p>
+<div class="response"><label for="q03-a">Sua resposta</label><textarea id="q03-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Traduza os problemas do equipamento atual em exigências de projeto.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Pense em como operação, engenharia e manutenção podem conferir cada requisito na prática.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>Recupere o histórico de OS e observe a tarefa atual para identificar os pontos de acesso problemáticos.</li><li>Exemplos de requisitos: inspeção visual dos pontos de rotina identificados a partir de local previsto em projeto, sem remoção de proteções durante operação, e entrega de documentação com acesso, pontos, métodos e critérios para inspeção.</li><li>No aceite, a equipe verifica cada ponto no equipamento, simula a rotina autorizada e confere a documentação entregue. Registre pendências e critérios de liberação.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></p></div></details>
+</article><article class="question" id="q04" data-topic="TPM" data-answer-type="number" data-answer="75" data-tolerance="0.05" aria-labelledby="q04-titulo">
+<div class="meta"><span class="number">Questão 04</span><span>TPM</span><span>Cálculo</span></div>
+<h3 id="q04-titulo">Leitura de perdas no envase</h3>
+<p class="prompt">O gráfico consolida atrasos de produção da semana em minutos equivalentes perdidos. Que parcela do total corresponde às duas maiores categorias juntas? Responda em % com uma casa decimal. No papel, indique o fator do OEE afetado pela categoria mais representativa, considerando a convenção da aula.</p>
+<figure><figcaption>Perdas semanais no envase</figcaption>
+<svg viewBox="0 0 467 216" role="img" aria-labelledby="p-t p-d" font-family="system-ui,sans-serif" font-size="14" fill="#152e3a">
+<title id="p-t">Tempo equivalente perdido por categoria</title><desc id="p-d">Quatro barras horizontais em ordem decrescente. Os valores estão na tabela a seguir.</desc>
+<path d="M174.0 28 V164" stroke="#d9e0df"/><text x="174.0" y="184" text-anchor="middle">0</text><path d="M228.0 28 V164" stroke="#d9e0df"/><text x="228.0" y="184" text-anchor="middle">20</text><path d="M282.0 28 V164" stroke="#d9e0df"/><text x="282.0" y="184" text-anchor="middle">40</text><path d="M336.0 28 V164" stroke="#d9e0df"/><text x="336.0" y="184" text-anchor="middle">60</text><path d="M390.0 28 V164" stroke="#d9e0df"/><text x="390.0" y="184" text-anchor="middle">80</text><path d="M444.0 28 V164" stroke="#d9e0df"/><text x="444.0" y="184" text-anchor="middle">100</text><text x="164" y="49" text-anchor="end">Microparadas</text><rect x="174" y="34" width="226.8" height="22" rx="2" fill="#286963"/><text x="407.8" y="49" font-weight="700">84</text><text x="164" y="82" text-anchor="end">Velocidade reduzida</text><rect x="174" y="67" width="97.2" height="22" rx="2" fill="#286963"/><text x="278.2" y="82" font-weight="700">36</text><text x="164" y="115" text-anchor="end">Quebras</text><rect x="174" y="100" width="75.60000000000001" height="22" rx="2" fill="#286963"/><text x="256.6" y="115" font-weight="700">28</text><text x="164" y="148" text-anchor="end">Setup</text><rect x="174" y="133" width="32.400000000000006" height="22" rx="2" fill="#286963"/><text x="213.4" y="148" font-weight="700">12</text><path d="M174 28 V164 H444" fill="none" stroke="#546a75"/>
+<text x="309" y="207" text-anchor="middle" font-weight="650">Minutos equivalentes perdidos</text>
+</svg><details class="data"><summary>Ver dados do gráfico em tabela</summary><table><thead><tr><th scope="col">Categoria</th><th scope="col">Minutos equivalentes perdidos</th></tr></thead><tbody><tr><th scope="row">Microparadas</th><td>84</td></tr><tr><th scope="row">Velocidade reduzida</th><td>36</td></tr><tr><th scope="row">Quebras</th><td>28</td></tr><tr><th scope="row">Setup</th><td>12</td></tr></tbody></table></details></figure><div class="response"><label for="q04-a">Resultado em %</label><input id="q04-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">A altura indica o impacto em minutos de cada categoria.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Some as duas maiores perdas e divida pela soma das quatro.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Total = 84 + 36 + 28 + 12 = 160 min equivalentes.</li><li>As duas maiores categorias somam 84 + 36 = 120 min equivalentes. Participação = 120 ÷ 160 × 100 = 75,0%.</li><li>Microparadas são a maior categoria e afetam o desempenho segundo o critério adotado. Investigue sua concentração por turno, produto ou condição e procure evidências da causa no local.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></p></div></details>
+</article><article class="question" id="q05" data-topic="Novas tecnologias" data-answer-type="number" data-answer="60" data-tolerance="0" aria-labelledby="q05-titulo">
+<div class="meta"><span class="number">Questão 05</span><span>Novas tecnologias</span><span>Cálculo</span></div>
+<h3 id="q05-titulo">O piloto merece ser ampliado?</h3>
+<p class="prompt">Uma célula testou um detector de anomalias durante quatro semanas. Os 15 alertas emitidos foram investigados e 9 corresponderam a degradações confirmadas. Além disso, 2 falhas distintas ocorreram sem aviso. Calcule a proporção de alertas confirmados entre os investigados, em %. No papel, indique dois critérios adicionais para decidir sobre a expansão.</p>
+<div class="response"><label for="q05-a">Resultado em %</label><input id="q05-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Identifique o grupo que serve de denominador.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">A gestão precisa saber se o alerta deixa tempo para agir e se a equipe consegue investigá-lo.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Proporção de alertas confirmados = 9 ÷ 15 × 100 = 60%. Os outros seis consumiram esforço de triagem sem confirmação de degradação.</li><li>Registre as duas falhas sem aviso separadamente. Elas importam para avaliar a cobertura do detector, sem alterar o denominador de 15 alertas investigados.</li><li>Dois critérios possíveis são a antecedência útil, comparada ao tempo para agir, e as horas de triagem por semana. Considere também a criticidade das falhas não detectadas e os custos do piloto.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q06" data-topic="Novas tecnologias" data-answer-type="choice" data-answer="A" aria-labelledby="q06-titulo">
+<div class="meta"><span class="number">Questão 06</span><span>Novas tecnologias</span><span>Objetiva</span></div>
+<h3 id="q06-titulo">A IA redigiu a ordem de serviço</h3>
+<p class="prompt">Uma IA generativa sugere um intervalo de substituição para um filtro e indica um manual sem informar página nem revisão. O PCM tem o manual aprovado e o histórico do ativo. Qual encaminhamento é adequado antes de usar a sugestão?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q06" value="A"><span>A.</span><span>Conferir a origem do intervalo no manual aplicável e validar a alteração com o responsável.</span></label><label class="option"><input type="radio" name="q06" value="B"><span>B.</span><span>Comparar o trecho gerado com a última OS e adotar o prazo mais curto entre os dois.</span></label><label class="option"><input type="radio" name="q06" value="C"><span>C.</span><span>Reenviar a pergunta para outra IA e adotar o intervalo se as duas sugerirem o mesmo valor.</span></label><label class="option"><input type="radio" name="q06" value="D"><span>D.</span><span>Incluir o intervalo no plano como experimental e verificar a revisão ao final do teste.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Localize de onde deveria vir o valor técnico.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Considere a revisão do documento e se ele corresponde ao modelo instalado.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Identifique o modelo instalado, localize no manual aprovado a orientação aplicável e confira a página, a revisão e as condições de uso.</li><li>Use o histórico como insumo adicional e submeta a decisão ao responsável técnico. Registre a referência na OS ou no plano.</li><li>Resposta A. A IA pode ajudar no rascunho, e o responsável valida os dados e as instruções.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q07" data-topic="Casos" aria-labelledby="q07-titulo">
+<div class="meta"><span class="number">Questão 07</span><span>Casos</span><span>Aberta</span></div>
+<h3 id="q07-titulo">O mesmo ganho aparece em todos os indicadores?</h3>
+<p class="prompt">No caso publicado de usinagem CNC, o OEE foi de 63% a 79%, a qualidade de 96% a 95% e o ciclo ideal informado de 3,0 a 7,5 min por peça. A direção quer usar essa tabela para afirmar que a TPM melhorou a qualidade da usinagem. Redija uma conclusão compatível com os dados e proponha uma comparação para testar essa afirmação.</p>
+<div class="response"><label for="q07-a">Sua resposta</label><textarea id="q07-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Separe o indicador composto de seu fator de qualidade.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Considere o efeito de comparar períodos com produtos e ritmos ideais possivelmente distintos.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>O OEE reportado cresceu 16 pontos percentuais. A taxa de qualidade reportada recuou 1 ponto percentual. Assim, o aumento do OEE não sustenta a afirmação de melhora da qualidade.</li><li>A mudança no ciclo ideal indica que é necessário conferir o mix, os tempos de referência e os critérios de apontamento para interpretar a comparação.</li><li>Compare peças boas de primeira sobre o total por família, máquina e condições equivalentes, antes e depois das ações. Examine também a origem dos defeitos, incluindo etapas anteriores. Atribuir causalidade exige controlar outras mudanças relevantes.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/casos_tpm/index.html">Casos de TPM e gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q08" data-topic="Novas tecnologias" data-answer-type="choice" data-answer="D" aria-labelledby="q08-titulo">
+<div class="meta"><span class="number">Questão 08</span><span>Novas tecnologias</span><span>Objetiva</span></div>
+<h3 id="q08-titulo">Usar o gêmeo digital na triagem</h3>
+<p class="prompt">Em um circuito de refrigeração, a vazão medida caiu após uma mudança de rotação. O PCM tem um gêmeo digital que prevê a vazão para cada regime de operação. Qual uso do modelo gera a evidência mais pertinente para decidir se é preciso investigar?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q08" value="A"><span>A.</span><span>Usar a vazão de projeto em rotação nominal como referência para todos os regimes.</span></label><label class="option"><input type="radio" name="q08" value="B"><span>B.</span><span>Usar apenas a média das vazões da semana anterior como referência do novo regime.</span></label><label class="option"><input type="radio" name="q08" value="C"><span>C.</span><span>Adotar a previsão do gêmeo como valor medido e atualizar o histórico com a previsão.</span></label><label class="option"><input type="radio" name="q08" value="D"><span>D.</span><span>Comparar a vazão medida com a prevista para o regime atual e investigar desvios persistentes.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Compare o observado com o esperado para as mesmas entradas.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Uma mudança de regime pode explicar parte da queda de vazão.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Use a rotação e as condições atuais como entradas do modelo. Compare a vazão esperada com a medida e confira a qualidade dos sensores.</li><li>Um desvio persistente em regime equivalente orienta a análise de hipóteses, como restrição no circuito ou erro de medição.</li><li>Resposta D. A comparação contextualizada apoia a triagem técnica.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q09" data-topic="Casos" aria-labelledby="q09-titulo">
+<div class="meta"><span class="number">Questão 09</span><span>Casos</span><span>Aberta</span></div>
+<h3 id="q09-titulo">Uma OS com dono, prazo e retorno</h3>
+<p class="prompt">O caso do hotel relata OS com atribuição deficiente, duplicidade de atendimento e equipe deslocada para apoiar outros setores. Imagine que você coordena o próximo mês. Desenhe um fluxo de OS da abertura ao encerramento e escolha um indicador que permita avaliar a mudança considerando a ocupação do hotel.</p>
+<div class="response"><label for="q09-a">Sua resposta</label><textarea id="q09-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Defina quem tria, quem executa e quem verifica.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">O mesmo volume de chamados pode significar coisas diferentes com níveis de ocupação distintos.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>Na abertura, registre local ou ativo, sintoma e horário. Na triagem, classifique prioridade, atribua um responsável e defina o prazo.</li><li>Durante a execução, registre atendimento, pendências e ações. No encerramento, confira o resultado e mantenha vínculo com o histórico. Proteja a capacidade destinada à manutenção com um acordo entre setores.</li><li>Uma medida é o percentual de chamados atendidos dentro do prazo por prioridade, comparado antes e depois em faixas de ocupação equivalentes. Registre também deslocamentos da equipe para contextualizar o resultado.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/casos_tpm/index.html">Casos de TPM e gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q10" data-topic="TPM" data-answer-type="choice" data-answer="B" aria-labelledby="q10-titulo">
+<div class="meta"><span class="number">Questão 10</span><span>TPM</span><span>Objetiva</span></div>
+<h3 id="q10-titulo">Perda de arranque na primeira passagem</h3>
+<p class="prompt">Após a troca de molde, a injetora produz 12 peças que exigem retrabalho antes de atender à especificação. A fábrica conta a produção total desde a primeira peça do lote e considera boas apenas as aprovadas na primeira passagem. Onde classificar essas 12 peças?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q10" value="A"><span>A.</span><span>Como perda de disponibilidade, somando as 12 peças ao registro de setup.</span></label><label class="option"><input type="radio" name="q10" value="B"><span>B.</span><span>Como perda de qualidade no arranque, contando as peças no total e excluindo-as das boas.</span></label><label class="option"><input type="radio" name="q10" value="C"><span>C.</span><span>Como perda de desempenho, excluindo do total as peças produzidas antes da estabilização.</span></label><label class="option"><input type="radio" name="q10" value="D"><span>D.</span><span>Como produção boa, usando a aprovação após o retrabalho como critério do OEE.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">A questão trata de unidades produzidas durante o arranque.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">O critério de aprovação se aplica antes do retrabalho.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>As 12 peças já foram produzidas, por isso permanecem no denominador da qualidade.</li><li>Como exigiram retrabalho, ficam fora da contagem de peças boas na primeira passagem. A perda pertence à qualidade de arranque, conforme a convenção adotada.</li><li>Resposta B. Registre em separado o tempo de setup para analisar a disponibilidade sem dupla contagem.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></p></div></details>
+</article></div>
+</section>
+</div>
+<footer class="sources">
+<h2>Aulas de referência</h2><ul><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/casos_tpm/index.html">Casos de TPM e gestão da manutenção</a></li></ul>
+<p>Repositório <a href="https://github.com/aljmartins/gm/tree/main">aljmartins/gm</a> · revisão <a href="https://github.com/aljmartins/gm/commit/e55ce21cfe128506f7090c1af28601913f496d86">e55ce21cfe</a> · consulta em 26/11/2026. Os cenários são didáticos, com dados publicados identificados no enunciado quando utilizados.</p>
+</footer>
+</main>
+<script>(() => {
+  const items = Array.from(document.querySelectorAll('.question'));
+  const filters = document.querySelector('.filters');
+  const progress = document.querySelector('#progress');
+  const key = 'ufpel-gm-simulado-v1-' + document.body.dataset.simulado;
+  let saved = {};
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data && typeof data === 'object' && !Array.isArray(data)) saved = data;
+  } catch { /* A página também funciona sem armazenamento local. */ }
+
+  function fields(item) {
+    return Array.from(item.querySelectorAll('input, textarea'));
+  }
+
+  function response(item) {
+    const inputs = fields(item);
+    if (inputs[0].type === 'radio') {
+      return inputs.find(input => input.checked)?.value ?? '';
+    }
+    return inputs[0].value.trim();
+  }
+
+  function updateProgress() {
+    const answered = items.filter(item => response(item) !== '').length;
+    progress.textContent = answered + ' de ' + items.length + ' com tentativa registrada';
+  }
+
+  for (const item of items) {
+    const value = saved[item.id];
+    if (typeof value === 'string') {
+      for (const input of fields(item)) {
+        if (input.type === 'radio') input.checked = input.value === value;
+        else input.value = value;
+      }
+    }
+    item.addEventListener('input', () => {
+      saved[item.id] = response(item);
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch { /* Opcional. */ }
+      const feedback = item.querySelector('.feedback');
+      if (feedback) feedback.textContent = '';
+      updateProgress();
+    });
+    const check = item.querySelector('.check');
+    if (!check) continue;
+    check.addEventListener('click', () => {
+      const feedback = item.querySelector('.feedback');
+      const value = response(item);
+      if (!value) {
+        feedback.textContent = 'Registre uma tentativa primeiro.';
+        return;
+      }
+      let correct;
+      if (item.dataset.answerType === 'number') {
+        if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value)) {
+          feedback.textContent = 'Digite somente o número, com ponto ou vírgula decimal.';
+          return;
+        }
+        const number = Number(value.replace(',', '.'));
+        const target = Number(item.dataset.answer);
+        const tolerance = Number(item.dataset.tolerance);
+        correct = Number.isFinite(number) && Math.abs(number - target) <= tolerance + 1e-9;
+      } else {
+        correct = value === item.dataset.answer;
+      }
+      feedback.textContent = correct
+        ? 'Resposta correta. Confira o raciocínio na resolução.'
+        : 'Revise a tentativa. As dicas e a resolução estão logo abaixo.';
+    });
+  }
+
+  function filterQuestions(button) {
+    const topic = button.dataset.topic;
+    for (const filter of filters.querySelectorAll('button')) {
+      filter.setAttribute('aria-pressed', String(filter === button));
+    }
+    for (const item of items) item.hidden = Boolean(topic && item.dataset.topic !== topic);
+    document.querySelector('#section-title').textContent = topic || 'Simulado completo';
+    document.querySelector('#count').textContent = items.filter(item => !item.hidden).length + ' questões';
+  }
+
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-topic]');
+    if (button) filterQuestions(button);
+  });
+  document.querySelector('#print').addEventListener('click', () => window.print());
+  document.querySelector('#reset').addEventListener('click', () => {
+    if (!window.confirm('Limpar as tentativas e fechar as dicas e resoluções deste simulado?')) return;
+    for (const item of items) {
+      for (const input of fields(item)) {
+        if (input.type === 'radio') input.checked = false;
+        else input.value = '';
+      }
+      for (const detail of item.querySelectorAll('details')) detail.open = false;
+      const feedback = item.querySelector('.feedback');
+      if (feedback) feedback.textContent = '';
+    }
+    saved = {};
+    try { localStorage.removeItem(key); } catch { /* Opcional. */ }
+    filterQuestions(filters.querySelector('button[data-topic=""]'));
+    updateProgress();
+  });
+  updateProgress();
+  for (const node of document.querySelectorAll('.js-only')) node.hidden = false;
+})();
+</script>
+</body>
+</html>

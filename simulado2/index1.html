@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado 1 · Gestão da Manutenção | UFPel</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #152e3a;
+  --quiet: #435964;
+  --paper: #f7f5ef;
+  --white: #fff;
+  --line: #d9e0df;
+  --accent: #9d3b1b;
+  --hero: #132f3a;
+  --hero-text: #dce8eb;
+  --hint: #fff4e4;
+  --solution: #edf5f1;
+  font: 100%/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; }
+button, textarea, input { font: inherit; }
+button, summary { cursor: pointer; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid #b55a27; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+.skip { position: absolute; top: -10rem; left: 1rem; background: var(--white); padding: .5rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+header { background: var(--hero); color: white; border-bottom: 5px solid #dc8e59; }
+header .wrap { padding-block: 1.35rem 2.5rem; }
+.course { color: var(--hero-text); font-size: .93rem; margin: 0; }
+.eyebrow { color: #ffc295; font-weight: 700; font-size: .81rem; text-transform: uppercase; letter-spacing: .1em; margin: 2rem 0 .35rem; }
+h1, h2, h3, p { margin-block: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 9vw, 4.65rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.04; }
+.lede { color: var(--hero-text); font-size: clamp(1rem, 2.4vw, 1.2rem); margin-top: 1rem; max-width: 37rem; }
+.topline { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.switch { color: white; font-weight: 650; font-size: .94rem; }
+main.wrap { padding-block: 1.7rem 3rem; }
+.controls { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.panel, .question, .sources { border: 1px solid var(--line); border-radius: .85rem; background: var(--white); }
+.panel { padding: 1rem; }
+.panel h2 { font-size: 1rem; margin-bottom: .6rem; }
+.filters { display: flex; flex-direction: column; align-items: stretch; gap: .3rem; }
+.filters button { text-align: left; display: flex; gap: .5rem; justify-content: space-between; align-items: center; padding: .52rem .62rem; border: 1px solid transparent; border-radius: .45rem; background: transparent; font-size: .91rem; }
+.filters button:hover, .filters button[aria-pressed=true] { background: #e7f0ee; border-color: #c6d9d5; }
+.filters button[aria-pressed=true] { font-weight: 720; }
+.filters span { font-variant-numeric: tabular-nums; }
+.tools { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.action { background: var(--white); border: 1px solid #a3b3ba; border-radius: .45rem; padding: .42rem .7rem; font-size: .88rem; font-weight: 670; }
+.action:hover { background: #ecf2f2; }
+#progress { margin-top: .9rem; color: var(--quiet); font-size: .88rem; }
+.section-heading { display: flex; gap: .3rem 1rem; align-items: baseline; flex-wrap: wrap; margin-bottom: .45rem; }
+.section-heading h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+#count, .instructions { color: var(--quiet); font-size: .94rem; }
+.instructions { margin-bottom: 1.1rem; }
+.questions { display: grid; gap: 1rem; }
+.question { padding: clamp(1rem, 3vw, 1.6rem); }
+.meta { display: flex; gap: .3rem .8rem; align-items: center; flex-wrap: wrap; color: var(--quiet); font-size: .83rem; font-weight: 650; }
+.number { color: var(--accent); font-size: 1.03rem; font-variant-numeric: tabular-nums; }
+h3 { font-size: clamp(1.18rem, 3vw, 1.55rem); line-height: 1.24; letter-spacing: -.025em; margin: .18rem 0 .55rem; }
+.prompt { max-width: 48rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 .6rem; min-width: 0; }
+legend { padding: 0; font-size: .88rem; font-weight: 690; margin-bottom: .38rem; }
+.options { display: grid; gap: .35rem; }
+.option { display: grid; grid-template-columns: auto 1.2rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .45rem .68rem; border: 1px solid var(--line); border-radius: .45rem; cursor: pointer; }
+.option:hover { background: #f4f7f7; }
+.option:has(input:checked) { background: #e7f0ee; border-color: #537878; }
+input[type=radio] { accent-color: #285d5a; align-self: start; margin-top: .4em; }
+.response { margin: .95rem 0 .5rem; }
+.response label { display: block; font-weight: 650; font-size: .9rem; margin-bottom: .25rem; }
+textarea, input[inputmode] { border: 1px solid #a3b3ba; border-radius: .45rem; color: var(--ink); background: white; padding: .45rem .65rem; }
+textarea { display: block; width: 100%; min-height: 5rem; resize: vertical; }
+input[inputmode] { width: min(100%, 11rem); }
+.feedback { min-height: 1.5em; margin-top: .3rem; font-size: .88rem; font-weight: 650; }
+.feedback:empty { min-height: 0; margin: 0; }
+.practice { margin-top: .2rem; }
+details { border-radius: .48rem; margin-top: .45rem; }
+details summary { font-weight: 700; padding: .45rem .7rem; min-height: 2.25rem; }
+details[open] summary { border-bottom: 1px solid #1b293323; }
+details .detail-body { padding: .5rem .8rem .75rem; }
+.hint { background: var(--hint); }
+.solution { background: var(--solution); }
+.detail-body ol { margin: .05rem 0 0; padding-left: 1.4rem; }
+.detail-body li + li { margin-top: .35rem; }
+.ref { color: var(--quiet); font-size: .88rem; margin-top: .65rem; }
+figure { margin: .9rem 0; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; }
+figure svg { display: block; width: 100%; max-width: 34rem; margin-inline: auto; height: auto; }
+figcaption { font-weight: 680; font-size: .92rem; }
+.data summary { font-size: .87rem; color: var(--quiet); }
+.data { background: #f4f6f6; }
+table { border-collapse: collapse; font-size: .92rem; margin-inline: .7rem; margin-bottom: .65rem; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: .25rem .65rem; }
+th[scope=row] { font-weight: 550; }
+.sources { padding: 1rem 1.35rem; margin-top: 1.5rem; }
+.sources h2 { font-size: 1.08rem; }
+.sources ul { padding-left: 1.2rem; margin-block: .4rem; }
+.sources p { font-size: .9rem; color: var(--quiet); }
+@media (max-width: 48rem) {
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .filters { flex-direction: row; flex-wrap: wrap; }
+  .filters button { border-color: var(--line); }
+}
+@media print {
+  :root { font-size: 10pt; }
+  body, header { background: white; color: black; }
+  header { border-bottom: 1px solid black; }
+  header .wrap { padding: .3rem 0 .7rem; }
+  header .course, header .eyebrow, header .lede { color: black; }
+  h1 { font-size: 26pt; }
+  .eyebrow { margin-top: .5rem; }
+  .wrap { width: 100%; }
+  main.wrap { padding-top: 1rem; }
+  .controls { display: block; }
+  .panel, .switch, .skip, .practice, .feedback, .question details:not([open]) { display: none; }
+  .question { padding: .65rem; break-inside: avoid; }
+  .question[hidden] { display: none !important; }
+  .option { border-color: transparent; padding: .15rem 0; }
+  textarea, input[inputmode] { border-color: #777; }
+  figure svg { width: 80mm; }
+}
+</style>
+</head>
+<body data-simulado="1">
+<a class="skip" href="#questoes">Pular para as questões</a>
+<header><div class="wrap">
+<div class="topline"><p class="course">UFPel · Centro de Engenharias · Gestão da Manutenção</p>
+<a class="switch" href="index2.html">Ir ao Simulado 2 →</a></div>
+<p class="eyebrow">Professor Alejandro Martins</p>
+<h1>Simulado 1</h1>
+<p class="lede">Rotinas de manutenção, perdas na produção e decisões a partir de sinais de condição.</p>
+</div></header>
+<main class="wrap" id="questoes" tabindex="-1">
+<div class="controls">
+<aside class="panel js-only" hidden aria-label="Controles do simulado">
+<h2>Filtrar por assunto</h2>
+<nav class="filters" aria-label="Assuntos"><button type="button" data-topic="" aria-pressed="true">Simulado completo <span>10</span></button><button type="button" data-topic="TPM" aria-pressed="false">TPM <span>3</span></button><button type="button" data-topic="Plano de manutenção" aria-pressed="false">Plano de manutenção <span>3</span></button><button type="button" data-topic="Novas tecnologias" aria-pressed="false">Novas tecnologias <span>3</span></button><button type="button" data-topic="Casos" aria-pressed="false">Casos <span>1</span></button></nav>
+<p id="progress" role="status"></p>
+<div class="tools"><button type="button" class="action" id="print">Imprimir</button><button type="button" class="action" id="reset">Reiniciar</button></div>
+</aside>
+<section aria-labelledby="section-title">
+<div class="section-heading"><h2 id="section-title">Simulado completo</h2><p id="count" role="status">10 questões</p></div>
+<p class="instructions">4 objetivas · 3 de cálculo · 3 abertas. Tente responder primeiro. Abra as dicas se precisar e compare seu raciocínio com a resolução. Nas abertas, use a resposta sugerida para se autoavaliar.</p>
+<div class="questions"><article class="question" id="q01" data-topic="TPM" data-answer-type="choice" data-answer="B" aria-labelledby="q01-titulo">
+<div class="meta"><span class="number">Questão 01</span><span>TPM</span><span>Objetiva</span></div>
+<h3 id="q01-titulo">Quem assume a anomalia?</h3>
+<p class="prompt">Na inspeção de uma envasadora, a operadora percebe uma calha de acesso externo com resíduos e um visor de nível trincado. A limpeza externa da calha está prevista e autorizada na rotina. A troca do visor exige intervenção especializada. Pela convenção de etiquetas da aula, qual encaminhamento é adequado?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q01" value="A"><span>A.</span><span>Encaminhar as duas ocorrências à manutenção com etiquetas vermelhas.</span></label><label class="option"><input type="radio" name="q01" value="B"><span>B.</span><span>Tratar a calha na rotina com etiqueta azul e encaminhar o visor com etiqueta vermelha.</span></label><label class="option"><input type="radio" name="q01" value="C"><span>C.</span><span>Tratar o visor na rotina com etiqueta azul e encaminhar a calha com etiqueta vermelha.</span></label><label class="option"><input type="radio" name="q01" value="D"><span>D.</span><span>Registrar as duas ocorrências com etiquetas azuis e resolvê-las na rotina da operação.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Separe as duas ocorrências pelo tipo de intervenção.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">A cor indica a capacidade e a autorização para resolver a anomalia.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>A calha entra na rotina autorizada da operadora. Cabe etiqueta azul e registro da ação.</li><li>O visor exige apoio técnico. Cabe etiqueta vermelha, comunicação à manutenção e acompanhamento conforme o procedimento.</li><li>Resposta B. A manutenção autônoma identifica anomalias e conserva as condições básicas dentro das atribuições da operação.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></p></div></details>
+</article><article class="question" id="q02" data-topic="TPM" data-answer-type="number" data-answer="81.78" data-tolerance="0.01" aria-labelledby="q02-titulo">
+<div class="meta"><span class="number">Questão 02</span><span>TPM</span><span>Cálculo</span></div>
+<h3 id="q02-titulo">OEE de uma linha de tampas</h3>
+<p class="prompt">Um turno tem 480 min, com 30 min de intervalo fora da produção planejada. No tempo planejado, houve 20 min de quebra e 30 min de setup. A taxa ideal é de 2 peças/min. Das 760 peças produzidas, 24 exigiram retrabalho e as demais passaram de primeira. Calcule o OEE em %, arredondado a duas casas. No papel, identifique o menor dos três fatores.</p>
+<div class="response"><label for="q02-a">Resultado em %</label><input id="q02-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Separe o tempo de produção planejado do tempo em operação.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Calcule disponibilidade, desempenho e qualidade em frações antes de multiplicar.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Tempo planejado = 480 − 30 = 450 min. Tempo em operação = 450 − 20 − 30 = 400 min.</li><li>Disponibilidade = 400 ÷ 450 = 88,89%. Desempenho = 760 ÷ (400 × 2) = 95,00%.</li><li>Qualidade = (760 − 24) ÷ 760 = 96,84%. Considere as 736 peças aprovadas na primeira passagem.</li><li>OEE = (400 ÷ 450) × (760 ÷ 800) × (736 ÷ 760) × 100 = 81,78%. A disponibilidade é o menor fator. Quebra e setup somam 50 min e merecem análise pelo PCM.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a> · <a href="https://www.oee.com/calculating-oee/">Conferência das fórmulas de OEE (Vorne)</a></p></div></details>
+</article><article class="question" id="q03" data-topic="Plano de manutenção" data-answer-type="choice" data-answer="D" aria-labelledby="q03-titulo">
+<div class="meta"><span class="number">Questão 03</span><span>Plano de manutenção</span><span>Objetiva</span></div>
+<h3 id="q03-titulo">Rastreabilidade em máquinas gêmeas</h3>
+<p class="prompt">Duas seladoras idênticas ficam lado a lado. Uma OS registra “troca de resistência na seladora”, e o PCM encontra o mesmo histórico nos dois cadastros. Qual alteração resolve o problema na origem?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q03" value="A"><span>A.</span><span>Usar o modelo do fabricante como identificador de todas as OS das seladoras.</span></label><label class="option"><input type="radio" name="q03" value="B"><span>B.</span><span>Reunir os históricos em um cadastro único e distinguir as máquinas pelo nome do executante.</span></label><label class="option"><input type="radio" name="q03" value="C"><span>C.</span><span>Identificar cada intervenção pela data e manter o plano associado apenas à área.</span></label><label class="option"><input type="radio" name="q03" value="D"><span>D.</span><span>Atribuir um TAG a cada máquina e exigir esse código nas OS e no vínculo com o plano.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Modelo e localização aproximada podem se repetir.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Pense em qual campo deve acompanhar o ativo da ficha à ordem de serviço.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>A ficha precisa distinguir cada ativo mesmo quando fabricante e modelo coincidem.</li><li>Vincular plano e OS ao TAG único preserva a rastreabilidade do serviço e permite corrigir os registros históricos após confirmação da máquina atendida.</li><li>Resposta D. Um cadastro individual com vínculos consistentes dá base confiável ao planejamento.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></p></div></details>
+</article><article class="question" id="q04" data-topic="Plano de manutenção" data-answer-type="number" data-answer="1.5" data-tolerance="0.01" aria-labelledby="q04-titulo">
+<div class="meta"><span class="number">Questão 04</span><span>Plano de manutenção</span><span>Cálculo</span></div>
+<h3 id="q04-titulo">A intervenção cabe na janela?</h3>
+<p class="prompt">Restam 7 HH de capacidade mecânica na semana. Uma troca exige dois técnicos simultâneos durante 2 h. Uma inspeção exige um técnico durante 1,5 h e pode ocorrer em outro dia. A janela de produção para a troca é de 1 h 45 min, sem possibilidade de dividir a execução. Quantas HH sobram após reservar os dois serviços? Use uma casa decimal. No papel, decida se a programação pode ser liberada como está.</p>
+<div class="response"><label for="q04-a">Resultado em HH</label><input id="q04-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">HH mede esforço. A janela mede tempo transcorrido.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Some o esforço da troca e da inspeção antes de calcular a folga.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Troca = 2 × 2 = 4 HH. Inspeção = 1 × 1,5 = 1,5 HH.</li><li>Carga = 5,5 HH. Folga semanal = 7 − 5,5 = 1,5 HH.</li><li>A troca exige 120 min contínuos. A janela tem 105 min. Faltam 15 min, então o PCM precisa negociar outra janela e confirmar a presença simultânea dos técnicos.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></p></div></details>
+</article><article class="question" id="q05" data-topic="Novas tecnologias" data-answer-type="choice" data-answer="A" aria-labelledby="q05-titulo">
+<div class="meta"><span class="number">Questão 05</span><span>Novas tecnologias</span><span>Objetiva</span></div>
+<h3 id="q05-titulo">Qual informação muda a estratégia?</h3>
+<p class="prompt">Em um exaustor, uma regra de tendência identifica um aumento sustentado da vibração e abre uma inspeção por condição. Qual informação acrescentaria um prognóstico útil ao PCM?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q05" value="A"><span>A.</span><span>Estimar a faixa de tempo até um critério de intervenção, considerando a incerteza.</span></label><label class="option"><input type="radio" name="q05" value="B"><span>B.</span><span>Repetir a leitura no mesmo ponto para verificar se o desvio continua presente.</span></label><label class="option"><input type="radio" name="q05" value="C"><span>C.</span><span>Registrar a rotação e a carga do equipamento junto ao horário da medição.</span></label><label class="option"><input type="radio" name="q05" value="D"><span>D.</span><span>Organizar as frequências do espectro para levantar possíveis causas do desvio.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">O alerta atual responde se houve desvio.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">A programação ganha uma informação nova quando a evolução no tempo é estimada.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>A regra identifica uma mudança em relação à condição habitual. Isso sustenta a inspeção baseada na condição.</li><li>Uma projeção até um critério definido informa o horizonte disponível, e sua incerteza ajuda a avaliar a data escolhida.</li><li>Resposta A. O PCM cruza a estimativa com criticidade, recursos e janela de operação.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q06" data-topic="Novas tecnologias" data-answer-type="number" data-answer="50" data-tolerance="0.05" aria-labelledby="q06-titulo">
+<div class="meta"><span class="number">Questão 06</span><span>Novas tecnologias</span><span>Cálculo</span></div>
+<h3 id="q06-titulo">O gráfico justifica uma inspeção?</h3>
+<p class="prompt">O gráfico mostra leituras semanais de vibração RMS no mesmo mancal de um redutor, sob condições comparáveis. Calcule o aumento percentual da semana 1 à 5, com uma casa decimal. No papel, indique a primeira semana acima do alerta didático de 3,0 mm/s e explique o que verificar antes de atribuir uma causa.</p>
+<figure><figcaption>Vibração RMS no mancal do redutor</figcaption>
+<svg viewBox="0 0 458 246" role="img" aria-labelledby="v-t v-d" font-family="system-ui,sans-serif" font-size="14" fill="#152e3a">
+<title id="v-t">Medições semanais de vibração</title><desc id="v-d">Gráfico de linha de cinco semanas, com alerta didático a 3,0 milímetros por segundo. Os dados também estão na tabela a seguir.</desc>
+<path d="M65 180.0 H439" stroke="#d9e0df"/><text x="55" y="184.0" text-anchor="end">0</text><path d="M65 142.5 H439" stroke="#d9e0df"/><text x="55" y="146.5" text-anchor="end">1</text><path d="M65 105.0 H439" stroke="#d9e0df"/><text x="55" y="109.0" text-anchor="end">2</text><path d="M65 67.5 H439" stroke="#d9e0df"/><text x="55" y="71.5" text-anchor="end">3</text><path d="M65 30.0 H439" stroke="#d9e0df"/><text x="55" y="34.0" text-anchor="end">4</text><path d="M65 28 V180 H439" fill="none" stroke="#546a75"/>
+<text x="65" y="20" font-size="13" font-weight="650">Vibração RMS (mm/s)</text>
+<path d="M65 67.5 H439" stroke="#9d3b1b" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="85,90.0 168,82.5 251,71.25 334,56.25 417,45.0" stroke="#236a64" stroke-width="3" fill="none"/><circle cx="85" cy="90.0" r="4.5" fill="#236a64"/><text x="85" y="108.0" text-anchor="middle" font-weight="700">2,4</text><text x="85" y="201" text-anchor="middle">1</text><circle cx="168" cy="82.5" r="4.5" fill="#236a64"/><text x="168" y="100.5" text-anchor="middle" font-weight="700">2,6</text><text x="168" y="201" text-anchor="middle">2</text><circle cx="251" cy="71.25" r="4.5" fill="#236a64"/><text x="251" y="89.25" text-anchor="middle" font-weight="700">2,9</text><text x="251" y="201" text-anchor="middle">3</text><circle cx="334" cy="56.25" r="4.5" fill="#236a64"/><text x="334" y="45.25" text-anchor="middle" font-weight="700">3,3</text><text x="334" y="201" text-anchor="middle">4</text><circle cx="417" cy="45.0" r="4.5" fill="#236a64"/><text x="417" y="34.0" text-anchor="middle" font-weight="700">3,6</text><text x="417" y="201" text-anchor="middle">5</text>
+<text x="255" y="222" text-anchor="middle" font-weight="650">Semana</text>
+<path d="M65 239 H93" stroke="#9d3b1b" stroke-width="2" stroke-dasharray="6 5"/><text x="102" y="243" font-size="13">Alerta didático · 3,0 mm/s</text>
+</svg><details class="data"><summary>Ver dados do gráfico em tabela</summary><table><thead><tr><th scope="col">Semana</th><th scope="col">Vibração RMS (mm/s)</th></tr></thead><tbody><tr><th scope="row">1</th><td>2,4</td></tr><tr><th scope="row">2</th><td>2,6</td></tr><tr><th scope="row">3</th><td>2,9</td></tr><tr><th scope="row">4</th><td>3,3</td></tr><tr><th scope="row">5</th><td>3,6</td></tr></tbody></table></details></figure><div class="response"><label for="q06-a">Resultado em %</label><input id="q06-a" inputmode="decimal" autocomplete="off"></div><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Identifique as duas leituras extremas e o primeiro ponto acima da linha tracejada.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Use a leitura da semana 1 como base da variação percentual.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>Semana 1 = 2,4 mm/s. Semana 5 = 3,6 mm/s. Aumento absoluto = 1,2 mm/s.</li><li>Aumento relativo = (3,6 − 2,4) ÷ 2,4 × 100 = 50,0%.</li><li>O primeiro valor acima do alerta é 3,3 mm/s, na semana 4. Confira o ponto e a montagem do sensor, carga e rotação. Use o espectro e outras evidências de campo para investigar hipóteses.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q07" data-topic="Casos" aria-labelledby="q07-titulo">
+<div class="meta"><span class="number">Questão 07</span><span>Casos</span><span>Aberta</span></div>
+<h3 id="q07-titulo">Prioridade em um hospital</h3>
+<p class="prompt">No caso de São Luís, o estudo usou ordens de serviço, Pareto, Ishikawa e um plano de ação. Em um cenário fictício inspirado no caso, há 18 chamados por desgaste de rodízios de mobiliário e um chamado por falha da alimentação de emergência em teste. Como você montaria a fila de investigação? Justifique o tratamento dos dois problemas e indique um indicador para verificar a medida adotada em um deles.</p>
+<div class="response"><label for="q07-a">Sua resposta</label><textarea id="q07-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Frequência e consequência respondem a perguntas diferentes.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Considere o que cada falha pode interromper e como medir recorrência com uma base de comparação.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>Verifique a falha da alimentação de emergência com prioridade pelo possível impacto sobre a continuidade do atendimento. Identifique a função afetada, documente o achado e encaminhe à equipe responsável segundo o protocolo do serviço.</li><li>Abra uma frente de melhoria para os rodízios. Localize a concentração por tipo, área ou tempo de uso e investigue causas antes de definir a ação.</li><li>Um indicador possível é o número de chamados por rodízios defeituosos por 100 itens em uso por mês, antes e depois da ação. Para a alimentação de emergência, outra opção é acompanhar a proporção de testes funcionais aprovados com o mesmo critério.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/casos_tpm/index.html">Casos de TPM e gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q08" data-topic="TPM" data-answer-type="choice" data-answer="C" aria-labelledby="q08-titulo">
+<div class="meta"><span class="number">Questão 08</span><span>TPM</span><span>Objetiva</span></div>
+<h3 id="q08-titulo">O gargalo está na troca de produto</h3>
+<p class="prompt">A prensa gargalo perde 25 min por troca. Na observação no local, a equipe nota que boa parte da parada é usada para buscar ferramentas e separar componentes que poderiam estar prontos antes. Qual ação ataca a perda identificada?</p>
+<fieldset><legend>Marque uma alternativa</legend><div class="options"><label class="option"><input type="radio" name="q08" value="A"><span>A.</span><span>Aumentar o ritmo de produção após cada troca para tratar o tempo de setup.</span></label><label class="option"><input type="radio" name="q08" value="B"><span>B.</span><span>Aumentar a frequência da manutenção preventiva, mantendo o método atual de troca.</span></label><label class="option"><input type="radio" name="q08" value="C"><span>C.</span><span>Preparar e conferir o kit de troca antes da parada e testar o novo procedimento.</span></label><label class="option"><input type="radio" name="q08" value="D"><span>D.</span><span>Concentrar a inspeção de peças no fim do lote, mantendo a preparação durante a parada.</span></label></div></fieldset><div class="practice js-only" hidden><button class="action check" type="button">Conferir tentativa</button><p class="feedback" role="status"></p></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">A perda se concentra no tempo de setup.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Separe o que pode ser preparado antes do que requer máquina parada.</p></details>
+<details class="solution"><summary>Resposta e resolução</summary><div class="detail-body"><ol><li>A observação identifica tarefas realizáveis antes da parada. Prepare o kit e confira os itens antecipadamente.</li><li>Use SMED para separar atividades internas e externas do setup. Compare os tempos em trocas equivalentes depois de padronizar a preparação.</li><li>Resposta C. A redução da parada atua sobre a disponibilidade da prensa.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></p></div></details>
+</article><article class="question" id="q09" data-topic="Novas tecnologias" aria-labelledby="q09-titulo">
+<div class="meta"><span class="number">Questão 09</span><span>Novas tecnologias</span><span>Aberta</span></div>
+<h3 id="q09-titulo">Um piloto que informa uma decisão</h3>
+<p class="prompt">Um transportador de difícil acesso para inspeção tem paradas associadas à degradação de um rolamento. Você deve propor um piloto de monitoramento. Indique o sinal principal, o que registrar na linha de base, quem recebe o alerta e dois critérios de sucesso. Explique como os achados voltam ao plano de manutenção.</p>
+<div class="response"><label for="q09-a">Sua resposta</label><textarea id="q09-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Comece pela ligação entre o modo de falha e um sinal mensurável.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">Uma detecção tem valor se chega a alguém e ainda há tempo para agir.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>Uma solução é medir vibração com sensor fixo no mancal e registrar ponto, direção, montagem, unidade, carga, rotação e condição inicial conhecida.</li><li>A equipe técnica valida a leitura e investiga o ativo. O PCM prioriza a OS e negocia a janela com a Produção.</li><li>Defina, por exemplo, a proporção de alertas confirmados entre os investigados e a antecedência entre alerta e necessidade de intervenção. Registre também ocorrências sem alerta e esforço de triagem.</li><li>Documente causa, ação e leitura posterior na OS. Compare o piloto com a rotina anterior em condições equivalentes e use o histórico para rever a inspeção e seus critérios.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></p></div></details>
+</article><article class="question" id="q10" data-topic="Plano de manutenção" aria-labelledby="q10-titulo">
+<div class="meta"><span class="number">Questão 10</span><span>Plano de manutenção</span><span>Aberta</span></div>
+<h3 id="q10-titulo">Um checklist que gera evidência</h3>
+<p class="prompt">O plano de uma esteira traz a tarefa “verificar correia”. Reescreva-a como uma instrução de inspeção inicial para o TAG EST-04. A rotina é semanal, o procedimento aprovado é PM-EST-04 e a inspeção externa cabe ao operador autorizado. Defina ação, critério de encaminhamento e registro para o PCM.</p>
+<div class="response"><label for="q10-a">Sua resposta</label><textarea id="q10-a" rows="3"></textarea></div><details class="hint"><summary>Dica 1</summary><p class="detail-body">Especifique o que seria observável numa inspeção externa.</p></details><details class="hint"><summary>Dica 2</summary><p class="detail-body">A tarefa precisa dizer o que fazer com o achado e deixar evidência para o próximo ciclo.</p></details>
+<details class="solution"><summary>Resposta esperada e critérios</summary><div class="detail-body"><ol><li>Identifique o ativo EST-04 e a rotina semanal. O operador autorizado observa, nos pontos e condições definidos pelo PM-EST-04, a condição externa da correia, como desgaste visível e desfiamento.</li><li>Compare a condição com os critérios do procedimento. Se houver desvio ou dúvida, comunique ao PCM para análise e encaminhamento à manutenção.</li><li>Registre data, ponto, condição observada, responsável e número da OS quando aberta. O PCM consulta a recorrência para investigar causas e revisar a tarefa ou o intervalo.</li></ol><p class="ref">Revisar na aula · <a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></p></div></details>
+</article></div>
+</section>
+</div>
+<footer class="sources">
+<h2>Aulas de referência</h2><ul><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/tpm/index.html">TPM · Manutenção Produtiva Total</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/plano/index.html">Plano de Manutenção</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/ntecs/index.html">Novas tecnologias na gestão da manutenção</a></li><li><a href="https://github.com/aljmartins/gm/blob/e55ce21cfe128506f7090c1af28601913f496d86/casos_tpm/index.html">Casos de TPM e gestão da manutenção</a></li></ul>
+<p>Repositório <a href="https://github.com/aljmartins/gm/tree/main">aljmartins/gm</a> · revisão <a href="https://github.com/aljmartins/gm/commit/e55ce21cfe128506f7090c1af28601913f496d86">e55ce21cfe</a> · consulta em 26/11/2026. Os cenários são didáticos, com dados publicados identificados no enunciado quando utilizados.</p>
+</footer>
+</main>
+<script>(() => {
+  const items = Array.from(document.querySelectorAll('.question'));
+  const filters = document.querySelector('.filters');
+  const progress = document.querySelector('#progress');
+  const key = 'ufpel-gm-simulado-v1-' + document.body.dataset.simulado;
+  let saved = {};
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data && typeof data === 'object' && !Array.isArray(data)) saved = data;
+  } catch { /* A página também funciona sem armazenamento local. */ }
+
+  function fields(item) {
+    return Array.from(item.querySelectorAll('input, textarea'));
+  }
+
+  function response(item) {
+    const inputs = fields(item);
+    if (inputs[0].type === 'radio') {
+      return inputs.find(input => input.checked)?.value ?? '';
+    }
+    return inputs[0].value.trim();
+  }
+
+  function updateProgress() {
+    const answered = items.filter(item => response(item) !== '').length;
+    progress.textContent = answered + ' de ' + items.length + ' com tentativa registrada';
+  }
+
+  for (const item of items) {
+    const value = saved[item.id];
+    if (typeof value === 'string') {
+      for (const input of fields(item)) {
+        if (input.type === 'radio') input.checked = input.value === value;
+        else input.value = value;
+      }
+    }
+    item.addEventListener('input', () => {
+      saved[item.id] = response(item);
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch { /* Opcional. */ }
+      const feedback = item.querySelector('.feedback');
+      if (feedback) feedback.textContent = '';
+      updateProgress();
+    });
+    const check = item.querySelector('.check');
+    if (!check) continue;
+    check.addEventListener('click', () => {
+      const feedback = item.querySelector('.feedback');
+      const value = response(item);
+      if (!value) {
+        feedback.textContent = 'Registre uma tentativa primeiro.';
+        return;
+      }
+      let correct;
+      if (item.dataset.answerType === 'number') {
+        if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value)) {
+          feedback.textContent = 'Digite somente o número, com ponto ou vírgula decimal.';
+          return;
+        }
+        const number = Number(value.replace(',', '.'));
+        const target = Number(item.dataset.answer);
+        const tolerance = Number(item.dataset.tolerance);
+        correct = Number.isFinite(number) && Math.abs(number - target) <= tolerance + 1e-9;
+      } else {
+        correct = value === item.dataset.answer;
+      }
+      feedback.textContent = correct
+        ? 'Resposta correta. Confira o raciocínio na resolução.'
+        : 'Revise a tentativa. As dicas e a resolução estão logo abaixo.';
+    });
+  }
+
+  function filterQuestions(button) {
+    const topic = button.dataset.topic;
+    for (const filter of filters.querySelectorAll('button')) {
+      filter.setAttribute('aria-pressed', String(filter === button));
+    }
+    for (const item of items) item.hidden = Boolean(topic && item.dataset.topic !== topic);
+    document.querySelector('#section-title').textContent = topic || 'Simulado completo';
+    document.querySelector('#count').textContent = items.filter(item => !item.hidden).length + ' questões';
+  }
+
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-topic]');
+    if (button) filterQuestions(button);
+  });
+  document.querySelector('#print').addEventListener('click', () => window.print());
+  document.querySelector('#reset').addEventListener('click', () => {
+    if (!window.confirm('Limpar as tentativas e fechar as dicas e resoluções deste simulado?')) return;
+    for (const item of items) {
+      for (const input of fields(item)) {
+        if (input.type === 'radio') input.checked = false;
+        else input.value = '';
+      }
+      for (const detail of item.querySelectorAll('details')) detail.open = false;
+      const feedback = item.querySelector('.feedback');
+      if (feedback) feedback.textContent = '';
+    }
+    saved = {};
+    try { localStorage.removeItem(key); } catch { /* Opcional. */ }
+    filterQuestions(filters.querySelector('button[data-topic=""]'));
+    updateProgress();
+  });
+  updateProgress();
+  for (const node of document.querySelectorAll('.js-only')) node.hidden = false;
+})();
+</script>
+</body>
+</html>
