@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Infográfico da disciplina Gestão da Manutenção sobre sensores industriais, inteligência artificial e implantação de manutenção preditiva.">
+<title>Novas tecnologias na gestão da manutenção | UFPel</title>
+<style>
+:root{color-scheme:light;--ink:#162d3a;--dark:#132c3e;--dark-deep:#102535;--muted:#435c68;--teal:#106759;--mint:#a4e5ce;--line:#d6e3df;--surface:#eff5f2;--paper:#fafbf8;--white:#fff;--ochre:#8d4c22;--max:1130px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:5.3rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Aptos,"Segoe UI",system-ui,sans-serif;font-size:1rem;line-height:1.6}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2,h3{line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.55rem,5.1vw,4.85rem);letter-spacing:-.061em;font-weight:790}
+h2{font-size:clamp(1.95rem,3.4vw,3.05rem);letter-spacing:-.046em}
+h3{font-size:1.25rem;letter-spacing:-.019em}
+p{max-width:70ch}
+a{color:var(--teal);text-underline-offset:.19em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #a45d29;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(var(--max),calc(100% - 3rem));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;z-index:9;background:white;padding:.55rem 1rem;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.masthead{background:var(--dark);color:#fff}
+.brandbar{border-bottom:1px solid #ffffff30}
+.brand{min-height:4.5rem;display:flex;align-items:center;gap:.8rem;font-size:.93rem;font-weight:730}
+.brand img{width:37px;height:37px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.brand span:last-child{color:#c0d4dc;font-weight:450}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(1.8rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,6vw,5.2rem)}
+.hero p{margin-top:1.25rem;color:#dce9e9;font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:46ch}
+.hero figure img{width:100%;aspect-ratio:1.35;object-fit:cover;border:1px solid #ffffff3b;border-radius:1rem}
+figcaption{font-size:.83rem;color:var(--muted);margin-top:.55rem}
+.hero figcaption{color:#c0d4dc}
+.hero a{color:var(--dark-deep);background:var(--mint);text-decoration:none;display:inline-block;padding:.62rem 1.05rem;margin-top:1.4rem;border-radius:.45rem;font-weight:750}
+.hero a:hover{background:#c3f4e3}
+.navigation{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+.navigation ul{list-style:none;margin-block:0;padding:0;display:flex;gap:.5rem 1.6rem;flex-wrap:wrap}
+.navigation a{display:block;padding:.92rem 0;color:var(--ink);font-weight:710;font-size:.91rem;text-decoration:none;white-space:nowrap}
+.navigation a:hover{color:var(--teal);text-decoration:underline}
+main{padding-block:2.9rem 4rem}
+.section{padding-block:2.9rem;border-bottom:1px solid var(--line)}
+.section:first-child{padding-top:0}
+.section:last-child{border:0;padding-bottom:0}
+.kicker{margin:0 0 .55rem;color:var(--teal);font-size:.76rem;letter-spacing:.12em;font-weight:820;text-transform:uppercase}
+.intro{color:var(--muted);font-size:1.08rem;margin:1rem 0 1.55rem}
+.illustration{overflow:hidden;border:1px solid var(--line);border-radius:.85rem;background:var(--surface)}
+.illustration img{width:100%}
+.flow-compact{display:none}
+.flow-compact li+li{margin-top:.6rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.25rem 0}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:.75rem;padding:1.15rem 1.25rem}
+.card h3{margin-bottom:.5rem;color:var(--dark)}
+.card p{color:var(--muted)}
+.callout{border-left:4px solid var(--teal);background:#e9f3ec;padding:.82rem 1rem;margin-top:1.25rem;border-radius:0 .45rem .45rem 0}
+table{border-collapse:collapse;width:100%;background:var(--white);font-size:.96rem}
+th,td{padding:.72rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#e5efeb;color:var(--dark);font-weight:770}
+tbody th{font-weight:730}
+tbody tr:last-child>*{border-bottom:0}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:.65rem}
+.tablebox:focus-visible{outline-offset:3px}
+.tablebox table{min-width:36rem}
+.tablebox.measurements table{min-width:0}
+.measurements th,.measurements td{padding:.55rem .62rem}
+.case-grid{display:grid;grid-template-columns:1.44fr 1fr;gap:1rem;align-items:start}
+.plot{background:var(--white);border:1px solid var(--line);border-radius:.75rem;padding:.4rem}
+.case-aside{background:var(--dark);color:#fff;border-radius:.75rem;padding:1.25rem}
+.case-aside h3{color:var(--mint)}
+.case-aside ol{padding-left:1.35rem;margin:.75rem 0 0}
+.case-aside li+li{margin-top:.6rem}
+.case-aside strong{color:#fff}
+details{border-bottom:1px solid var(--line);padding:.68rem .1rem}
+summary{cursor:pointer;color:var(--dark);font-weight:700}
+summary::marker{color:var(--teal)}
+summary:hover{color:var(--teal)}
+details[open] summary{margin-bottom:.43rem}
+details p{padding-left:1.03rem;color:var(--muted)}
+.revision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.07rem 1.6rem;margin-top:1.2rem}
+.revision section{border-top:2px solid var(--line);padding-top:.8rem}
+.revision h3{font-size:1.08rem;margin-bottom:.25rem}
+.references ul{columns:2;column-gap:2rem;padding-left:1.3rem;margin:1rem 0 0}
+.references li{break-inside:avoid;margin-bottom:.4rem}
+footer{padding:1.55rem 0;background:var(--dark-deep);color:#e5eff0;font-size:.91rem}
+footer .wrap{display:flex;gap:.7rem 1.6rem;justify-content:space-between;flex-wrap:wrap}
+footer a{color:var(--mint)}
+@media(max-width:820px){
+  .hero{gap:1.6rem}
+  .case-grid{grid-template-columns:1fr}
+  .grid{gap:.75rem}
+  .card{padding:.9rem}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:1.15rem}
+  .wrap{width:calc(100% - 2rem)}
+  .hero{grid-template-columns:1fr;padding-block:2.35rem 1.5rem}
+  .hero figure img{aspect-ratio:1.58}
+  .brand{min-height:3.6rem;font-size:.83rem}
+  .brand img{width:29px;height:29px}
+  .navigation{position:static}
+  .navigation ul{gap:0 1rem;padding:.32rem 0}
+  .navigation a{padding:.4rem 0;font-size:.85rem}
+  main{padding-block:2rem 2.7rem}
+  .section{padding-block:2.05rem}
+  .grid,.grid.two,.revision{grid-template-columns:1fr}
+  .references ul{columns:1}
+  .illustration{display:none}
+  .flow-compact{display:block}
+}
+@media print{
+  @page{margin:15mm}
+  body{background:#fff;font-size:10.5pt}
+  .wrap{width:100%}
+  .masthead,.case-aside,footer{background:#fff;color:#142d3b}
+  .brandbar{border-color:var(--line)}
+  .hero{display:block;padding:1.2rem 0}
+  .hero h1{font-size:30pt}
+  .hero p,.hero figcaption,.brand span:last-child,.case-aside h3,.case-aside strong,footer a{color:var(--ink)}
+  .hero figure{width:65%;margin-top:.7rem}
+  .hero figure img{aspect-ratio:1.7}
+  .navigation,.skip,.hero a,.flow-compact{display:none!important}
+  .illustration{display:block}
+  main{padding:0}
+  .section{padding:1.25rem 0}
+  h2,h3{break-after:avoid-page}
+  figure,.card,.tablebox,.revision section{break-inside:avoid-page}
+  details:not([open])>*:not(summary){display:block!important}
+}
+</style>
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="masthead">
+  <div class="brandbar"><div class="wrap brand">
+    <img src="IMG/logo_institucional.png" width="147" height="147" alt="">
+    <span>Gestão da Manutenção</span><span>Centro de Engenharias · UFPel</span>
+  </div></div>
+  <div class="wrap hero">
+    <div>
+      <h1>Novas tecnologias na gestão da manutenção</h1>
+      <p>Como escolher sensores, interpretar sinais e usar a inteligência artificial para orientar inspeções e planejar intervenções.</p>
+      <a href="#ciclo">Ver o ciclo de monitoramento</a>
+    </div>
+    <figure>
+      <img src="IMG/conjunto_motor_bomba.jpg" width="1440" height="960" alt="Motor elétrico acoplado a uma bomba centrífuga, com proteção amarela sobre o acoplamento.">
+      <figcaption>Conjunto motor–bomba do caso em aula. Ilustração gerada por IA e reaproveitada do PowerPoint.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="navigation" aria-label="Navegação do infográfico">
+  <ul class="wrap">
+    <li><a href="#ciclo">Ciclo</a></li>
+    <li><a href="#estrategias">Estratégias</a></li>
+    <li><a href="#sensores">Sensores</a></li>
+    <li><a href="#analise">IA aplicada</a></li>
+    <li><a href="#ferramentas">Novas ferramentas</a></li>
+    <li><a href="#caso">Caso da bomba</a></li>
+    <li><a href="#piloto">Implantação</a></li>
+    <li><a href="#revisao">Revisão</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" id="conteudo">
+<section class="section" id="ciclo">
+  <p class="kicker">Indústria 4.0</p>
+  <h2>Ciclo de monitoramento e decisão</h2>
+  <p class="intro">A Internet das Coisas industrial (IIoT) conecta sensores e sistemas para acompanhar o ativo e guardar seu histórico. O Planejamento e Controle da Manutenção (PCM) usa a análise dos dados para priorizar inspeções, negociar janelas com a Produção e registrar os resultados.</p>
+  <figure class="illustration">
+    <img src="IMG/ciclo_monitoramento.png" width="1320" height="350" alt="Modo de falha no rolamento, seguido de medição de vibração, carga e rotação, análise por tendência, regra ou IA, triagem técnica e ordem de serviço. O histórico da intervenção orienta a próxima análise.">
+  </figure>
+  <ol class="flow-compact">
+    <li><strong>Modo de falha.</strong> Identificar o que pode degradar, como o rolamento.</li>
+    <li><strong>Medição.</strong> Registrar vibração, carga e rotação.</li>
+    <li><strong>Análise.</strong> Comparar tendência, regra ou modelo de IA.</li>
+    <li><strong>Triagem.</strong> Conferir a medição e distinguir hipóteses.</li>
+    <li><strong>Ordem de serviço.</strong> Planejar, executar e registrar o resultado.</li>
+  </ol>
+  <p class="callout">Depois de intervir, registre a causa verificada e meça novamente. Esse histórico melhora a interpretação dos próximos alertas.</p>
+</section>
+
+<section class="section" id="estrategias">
+  <p class="kicker">Políticas de manutenção</p>
+  <h2>O que desencadeia a intervenção?</h2>
+  <p class="intro">A criticidade do ativo e o modo de falha orientam a escolha. A manutenção preditiva acrescenta um prognóstico à avaliação da condição.</p>
+  <div class="tablebox" role="region" aria-label="Comparação das estratégias de manutenção" tabindex="0">
+    <table aria-label="Estratégias de manutenção">
+      <thead><tr><th scope="col">Estratégia</th><th scope="col">Gatilho</th><th scope="col">Exemplo no conjunto motor–bomba</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Corretiva</th><td>Falha que já ocorreu</td><td>Reparar após a perda de função.</td></tr>
+        <tr><th scope="row">Preventiva por intervalo</th><td>Tempo ou horas de uso</td><td>Inspecionar o acoplamento a cada trimestre.</td></tr>
+        <tr><th scope="row">Baseada na condição</th><td>Sinal de degradação</td><td>Inspecionar após alta sustentada da vibração.</td></tr>
+        <tr><th scope="row">Preditiva</th><td>Estimativa da evolução da condição</td><td>Programar a intervenção com base na tendência e na incerteza.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="sensores">
+  <p class="kicker">Instrumentação</p>
+  <h2>Sensores e qualidade da medição</h2>
+  <p class="intro">Use a análise de modos e efeitos de falha (FMEA) para ligar o modo de falha a um sintoma detectável. A frequência de medição deve deixar tempo para investigar e agir antes da perda de função.</p>
+  <div class="tablebox" role="region" aria-label="Comparação dos sensores e técnicas" tabindex="0">
+    <table aria-label="Sensores, sinais e pistas de falha">
+      <thead><tr><th scope="col">Sensor ou técnica</th><th scope="col">Sinal</th><th scope="col">Pista para investigar</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Acelerômetro</th><td>Vibração</td><td>Folga, desalinhamento ou defeito de rolamento.</td></tr>
+        <tr><th scope="row">Termopar ou câmera térmica</th><td>Temperatura</td><td>Aquecimento em mancais ou conexões.</td></tr>
+        <tr><th scope="row">Medidores de pressão e vazão</th><td>Pressão e vazão do fluido</td><td>Desvio do ponto de operação da bomba.</td></tr>
+        <tr><th scope="row">Sensor de corrente</th><td>Corrente elétrica</td><td>Mudança de carga ou indício de anomalia elétrica.</td></tr>
+        <tr><th scope="row">Ultrassom acústico</th><td>Sinal acústico de alta frequência</td><td>Vazamento de ar ou indício de atrito.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Rota de inspeção</h3><p>Medições periódicas com instrumento portátil, úteis quando há acesso viável e a degradação tende a evoluir lentamente.</p></article>
+    <article class="card"><h3>Monitoramento contínuo</h3><p>Sensores fixos medem em intervalos definidos e ajudam a cobrir ativos críticos ou de difícil acesso.</p></article>
+    <article class="card"><h3>Linha de base</h3><p>Registre ativo, ponto, direção, montagem, unidade, data, rotação e carga em condição conhecida. Repita o procedimento nas próximas coletas.</p></article>
+  </div>
+</section>
+
+<section class="section" id="analise">
+  <p class="kicker">Análise de sinais</p>
+  <h2>Detecção, diagnóstico e prognóstico</h2>
+  <p class="intro">Na vibração, o valor global RMS acompanha a evolução do sinal. O espectro mostra em quais frequências aparecem mudanças. Compare o resultado com o histórico e com a rotação do equipamento.</p>
+  <div class="grid">
+    <article class="card"><h3>Detecção</h3><p>Identifica um desvio da condição usual. Compare o desempenho da IA com uma regra simples por limite ou tendência.</p></article>
+    <article class="card"><h3>Diagnóstico assistido</h3><p>Sugere causas compatíveis com os sinais. Modelos supervisionados aprendem com ocorrências já diagnosticadas. A equipe verifica cada hipótese.</p></article>
+    <article class="card"><h3>Prognóstico</h3><p>Estima quanto tempo ou quantos ciclos restam até um critério de fim de vida. A vida útil restante (RUL) acompanha uma faixa de incerteza.</p></article>
+  </div>
+  <p class="callout"><strong>Teste os modelos com dados posteriores ao treinamento.</strong> Acompanhe alertas confirmados, falhas sem aviso e antecedência útil. Reavalie o desempenho após trocar o sensor, revisar o ativo ou mudar o regime de operação.</p>
+</section>
+
+<section class="section" id="ferramentas">
+  <p class="kicker">Aplicações complementares</p>
+  <h2>IA generativa e gêmeo digital</h2>
+  <div class="grid two">
+    <article class="card">
+      <h3>IA generativa no PCM</h3>
+      <p>Ajuda a consultar manuais e históricos aprovados, resumir ocorrências e preparar rascunhos de ordens de serviço. Peça a página ou o número da ordem que sustenta a resposta e confira os valores e instruções na fonte oficial.</p>
+    </article>
+    <article class="card">
+      <h3>Gêmeo digital do ativo</h3>
+      <p>É uma representação atualizada com dados do equipamento. Um modelo da bomba pode comparar pressão e vazão observadas com a resposta esperada para o mesmo regime, orientando a investigação do desvio.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="caso">
+  <p class="kicker">Caso em aula</p>
+  <h2>Alerta de vibração no conjunto motor–bomba</h2>
+  <p class="intro">Em seis semanas, a vibração no mancal passou de <strong>2,0</strong> para <strong>3,9 mm/s</strong>, com medições em regime comparável. O limite hipotético de <strong>3,0 mm/s</strong> foi ultrapassado na semana 5.</p>
+  <div class="case-grid">
+    <div>
+      <figure>
+        <img class="plot" src="IMG/tendencia_vibracao.png" width="1408" height="736" alt="Gráfico de vibração RMS por semana. Valores em mm/s: 2,0, 2,1, 2,0, 2,6, 3,3 e 3,9. O valor supera o limite hipotético de 3,0 na semana 5.">
+        <figcaption>Dados simulados. O limite de alerta vale apenas para este exercício.</figcaption>
+      </figure>
+      <details>
+        <summary>Ver dados do gráfico</summary>
+        <div class="tablebox measurements">
+          <table aria-label="Medições semanais de vibração RMS">
+            <thead><tr><th scope="col">Semana</th><th scope="col">Vibração RMS (mm/s)</th></tr></thead>
+            <tbody><tr><th scope="row">1</th><td>2,0</td></tr><tr><th scope="row">2</th><td>2,1</td></tr><tr><th scope="row">3</th><td>2,0</td></tr><tr><th scope="row">4</th><td>2,6</td></tr><tr><th scope="row">5</th><td>3,3</td></tr><tr><th scope="row">6</th><td>3,9</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <aside class="case-aside" aria-labelledby="triagem">
+      <h3 id="triagem">Triagem e ordem de inspeção</h3>
+      <ol>
+        <li><strong>Conferir a leitura.</strong> Verificar montagem do sensor, ponto de coleta, carga e rotação.</li>
+        <li><strong>Investigar as causas.</strong> Comparar espectro, temperatura e evidências de campo.</li>
+        <li><strong>Priorizar a inspeção.</strong> Registrar tendência, criticidade, verificações e prazo na ordem de serviço.</li>
+        <li><strong>Encerrar com evidência.</strong> Registrar a causa encontrada, a ação e a medida posterior.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="piloto">
+  <p class="kicker">Implantação</p>
+  <h2>Piloto em um ativo crítico</h2>
+  <p class="intro">Comece com um ativo, um modo de falha e um responsável pela triagem. Compare o piloto com a rotina de manutenção já usada, em condições de operação semelhantes.</p>
+  <figure class="illustration">
+    <img src="IMG/implantacao_piloto.png" width="1320" height="350" alt="Implantação em três etapas. Definir ativo, modo de falha, responsável e critérios. Testar com linha de base e triagem. Avaliar antecedência, alarmes, paradas e custos antes de ampliar.">
+  </figure>
+  <ol class="flow-compact">
+    <li><strong>Definir.</strong> Escolher ativo, modo de falha, responsável e critérios de avaliação.</li>
+    <li><strong>Testar.</strong> Criar a linha de base, comparar com o método atual e triar os alertas.</li>
+    <li><strong>Avaliar.</strong> Medir antecedência, alarmes, paradas e custos antes de ampliar.</li>
+  </ol>
+  <div class="grid two">
+    <article class="card"><h3>Qualidade dos alertas</h3><p>Acompanhe a proporção de alertas confirmados entre os investigados, as falhas sem alerta prévio e o tempo disponível para agir.</p></article>
+    <article class="card"><h3>Resultado na operação</h3><p>Compare horas de parada não planejada, custo de instrumentação, esforço de inspeção e capacidade da equipe de dar retorno aos alertas.</p></article>
+  </div>
+  <p class="callout">Amplie a implantação quando o piloto demonstrar que a equipe consegue responder aos alertas em tempo útil e que o ganho compensa o custo.</p>
+</section>
+
+<section class="section" id="revisao">
+  <h2>Perguntas de revisão</h2>
+  <p class="intro">Responda primeiro e abra a pergunta para conferir sua resposta. As questões de aplicação admitem outras soluções bem justificadas.</p>
+  <div class="revision">
+    <section>
+      <h3>Ciclo de monitoramento</h3>
+      <details><summary>Qual é o papel do PCM depois da análise do sinal?</summary><p>Coordenar a triagem, definir prioridade e programar inspeção ou intervenção com a Produção.</p></details>
+      <details><summary>Por que medir novamente depois de intervir?</summary><p>Para verificar a condição após o serviço e registrar uma evidência para futuras comparações.</p></details>
+    </section>
+    <section>
+      <h3>Estratégias de manutenção</h3>
+      <details><summary>O que diferencia a preventiva por intervalo da baseada na condição?</summary><p>A primeira usa calendário ou horas de uso. A segunda reage a evidências de degradação.</p></details>
+      <details><summary>O que a estratégia preditiva acrescenta à avaliação da condição?</summary><p>Uma estimativa da evolução da degradação, com incerteza, para ajudar a escolher a janela de intervenção.</p></details>
+    </section>
+    <section>
+      <h3>Instrumentação</h3>
+      <details><summary>O que registrar para comparar medições de vibração?</summary><p>Ponto, direção, montagem, unidade, data, identificação do ativo e regime de operação, incluindo rotação e carga.</p></details>
+      <details><summary>Aplicação · Que sinais medir para investigar perda de desempenho da bomba?</summary><p>Pressão e vazão ajudam a localizar o ponto de operação. Compare com o esperado para a mesma rotação e regime.</p></details>
+    </section>
+    <section>
+      <h3>IA aplicada</h3>
+      <details><summary>Qual é a diferença entre detectar, diagnosticar e prognosticar?</summary><p>Detectar aponta um desvio. Diagnosticar investiga sua causa. Prognosticar estima como a condição evolui ou quanto tempo resta até um critério.</p></details>
+      <details><summary>Que evidências ajudam a avaliar um modelo de alertas?</summary><p>Resultados em dados posteriores, alertas confirmados, falhas sem aviso e antecedência útil para a equipe.</p></details>
+    </section>
+    <section>
+      <h3>Ferramentas complementares</h3>
+      <details><summary>O que conferir em uma ordem de serviço redigida com IA generativa?</summary><p>Valores, instruções, referências, revisão do manual e aderência ao procedimento aprovado. A equipe responsável valida a ordem.</p></details>
+      <details><summary>Aplicação · Como um gêmeo digital ajudaria a investigar um desvio de vazão?</summary><p>Compare a vazão observada com a esperada pelo modelo para um regime equivalente. Use a diferença para orientar a investigação.</p></details>
+    </section>
+    <section>
+      <h3>Caso do conjunto motor–bomba</h3>
+      <details><summary>Em qual semana a vibração ultrapassou o limite do exercício?</summary><p>Na semana 5, com 3,3 mm/s diante do limite hipotético de 3,0 mm/s.</p></details>
+      <details><summary>Aplicação · Como distinguir defeito físico de mudança no regime?</summary><p>Repita a medição com a mesma montagem, compare carga e rotação com a linha de base e procure evidências no espectro e na temperatura.</p></details>
+    </section>
+    <section>
+      <h3>Implantação do piloto</h3>
+      <details><summary>Quais decisões devem ser tomadas antes de instrumentar o primeiro ativo?</summary><p>Definir o ativo crítico, o modo de falha, o responsável pela triagem e os critérios do piloto.</p></details>
+      <details><summary>Aplicação · O piloto detectou mais desvios, mas sobrecarregou a equipe. Como avaliar a ampliação?</summary><p>Verifique quais alertas foram confirmados, o tempo útil que ofereceram e o custo das investigações. Compare o benefício com o esforço e ajuste a triagem antes de ampliar.</p></details>
+    </section>
+  </div>
+</section>
+
+<section class="section references" id="referencias">
+  <h2>Referências da aula</h2>
+  <ul>
+    <li><a href="https://www.iso.org/standard/71194.html">ISO 17359:2018 · Monitoramento de condição</a></li>
+    <li><a href="https://www.iso.org/standard/88029.html">ISO 13381-1:2025 · Prognóstico</a></li>
+    <li><a href="https://www.iso.org/standard/75066.html">ISO 23247-1:2021 · Gêmeo digital na manufatura</a></li>
+    <li><a href="https://doi.org/10.1007/s40430-026-06408-4">Fernandes et al. (2026) · Revisão sobre IA e prognóstico</a></li>
+    <li><a href="https://doi.org/10.1016/j.cie.2019.106024">Carvalho et al. (2019) · Aprendizado de máquina em manutenção preditiva</a></li>
+    <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1 (2024) · Gestão de riscos da IA generativa</a></li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap"><p>Prof. Alejandro Martins · Gestão da Manutenção · UFPel<br>Resumo do PowerPoint revisado <cite>i.40(1).pptx</cite>.</p><a href="#topo">Voltar ao início</a></div></footer>
+</body>
+</html>
