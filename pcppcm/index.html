@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O desenho precisa virar fábrica — EBOM, MBOM e APS em ETO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF8; --paper:#FFFFFF; --ink:#1E2430; --muted:#5B6472; --line:#E3E1DA;
+  --slate:#2D5F8A; --slate-soft:#E6EEF6;
+  --amber:#C98A1B; --amber-soft:#FBF1DC;
+  --teal:#1C8A8A; --teal-soft:#E0F2F1;
+  --red:#B9442E; --red-soft:#FBE8E3;
+  --green:#3D7A4F; --green-soft:#E5F2E8;
+  --A:#2D5F8A; --B:#C98A1B;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'Source Sans 3',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.62}
+a{color:var(--slate)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+
+/* cabeçalho */
+.institutional-header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-identity{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.header-identity b{color:var(--slate);font-size:13px}
+.header-identity span{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:13px}
+.logos{display:flex;gap:14px;align-items:center}.logos img{height:46px;width:auto}
+@media(max-width:1000px){.header-nav{display:none}}
+.header-nav{display:flex;gap:16px;flex-wrap:wrap}
+.header-nav a{font-size:14px;text-decoration:none;color:var(--muted);font-weight:600}
+.header-nav a:hover{color:var(--slate)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#16263A 0%,#1F3B5A 60%,#24506F 100%);color:#F4F1EA;padding:84px 0 72px;position:relative;overflow:hidden}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F2C46B;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.06;margin:0 0 20px;max-width:860px}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#F2C46B;margin:-8px 0 22px}
+.hero .dek{font-size:1.2rem;max-width:720px;color:#D6DEE8;margin:0 0 36px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:8px}
+.chain span{font-family:var(--mono);font-size:12.5px;padding:10px 12px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center}
+.chain span.hot{background:#F2C46B;color:#1E2430;border-color:#F2C46B;font-weight:600}
+.chain i{font-style:normal;color:#F2C46B;display:flex;align-items:center}
+.credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.credits div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px;font-size:15px;color:#F4F1EA}
+.credits small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#F2C46B;margin-bottom:2px}
+@media(max-width:820px){.credits{grid-template-columns:1fr}}
+.hero .credit{margin-top:30px;font-size:14px;color:#AFBCCB}
+
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.15;margin:0 0 18px}
+h3{font-family:var(--serif);font-size:1.35rem;margin:28px 0 10px}
+.sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;display:block}
+p{margin:0 0 16px}
+.lead-p{font-size:1.25rem;color:#2c3340}
+
+.pull{font-family:var(--serif);font-size:1.6rem;line-height:1.3;border-left:4px solid var(--amber);padding:6px 0 6px 22px;margin:30px 0;color:#1E2430}
+.pull small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:8px}
+
+.callout{background:var(--slate-soft);border-radius:10px;padding:20px 24px;margin:24px 0}
+.callout.amber{background:var(--amber-soft)}
+.callout.teal{background:var(--teal-soft)}
+.callout.red{background:var(--red-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h4{margin:0 0 6px;font-size:1rem;font-family:var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.callout p:last-child{margin:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.header-nav{display:none}}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+.card h4{margin:0 0 8px;font-family:var(--serif);font-size:1.2rem}
+.card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* estratégias */
+.strat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.strat div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.strat b{display:block;font-family:var(--mono);font-size:13px;color:var(--slate)}
+.strat .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 8px}
+.strat .bar .f{background:#C9D3DE}.strat .bar .c{background:var(--amber)}
+.strat small{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+.strat div.eto{border:2px solid var(--amber)}
+@media(max-width:820px){.strat{grid-template-columns:1fr 1fr}}
+
+/* árvores BOM */
+.bom-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media(max-width:820px){.bom-wrap{grid-template-columns:1fr}}
+.bom{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px}
+.bom h4{margin:0 0 4px;font-family:var(--serif);font-size:1.2rem}
+.bom .q{font-size:14px;color:var(--muted);margin-bottom:12px}
+.bom ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed #CFCBC0}
+.bom > ul{padding-left:0;border:none}
+.bom li{margin:4px 0;font-size:15px}
+.node{display:inline-block;padding:2px 8px;border-radius:5px;cursor:default;transition:background .15s}
+.node.grp{font-weight:700}
+.node[data-p]:hover,.node.hl{background:#FFE6A8}
+.only{font-family:var(--mono);font-size:10.5px;background:var(--teal-soft);color:var(--teal);padding:1px 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.st{font-family:var(--mono);font-size:10.5px;background:var(--slate-soft);color:var(--slate);padding:1px 6px;border-radius:4px;margin-right:6px}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:16px 0;background:#fff}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#F4F3EF}
+.tbl-scroll{overflow-x:auto}
+
+/* com x sem */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:24px 0}
+.vs > div{padding:22px}
+.vs .sem{background:#FDF5F2}
+.vs .com{background:#F1F7F2}
+.vs h4{margin:0 0 12px;font-family:var(--sans);text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.vs .sem h4{color:var(--red)} .vs .com h4{color:var(--green)}
+.vs ol{margin:0;padding-left:20px}.vs li{margin-bottom:8px;font-size:16px}
+@media(max-width:820px){.vs{grid-template-columns:1fr}}
+
+/* simulador */
+.sim{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:26px;box-shadow:0 6px 24px rgba(30,36,48,.05)}
+.controls{display:grid;grid-template-columns:1.1fr 1.4fr;gap:20px;margin-bottom:18px}
+@media(max-width:820px){.controls{grid-template-columns:1fr}}
+.ctl-group{background:#F7F6F2;border-radius:10px;padding:14px 16px}
+.ctl-group h5{margin:0 0 10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid #CFCBC0;border-radius:8px;overflow:hidden;margin:0 8px 8px 0}
+.seg button{border:none;background:#fff;padding:7px 12px;font-family:var(--sans);font-size:14.5px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--slate);color:#fff}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer;line-height:1.35}
+.chk input{margin-top:3px;accent-color:var(--red)}
+.btn{background:var(--amber);color:#1E2430;border:none;font-weight:700;padding:9px 14px;border-radius:8px;cursor:pointer;font-family:var(--sans);font-size:14.5px}
+.btn.ghost{background:#fff;border:1px solid #CFCBC0;font-weight:600}
+.gantt{position:relative;margin-top:6px;overflow-x:auto}
+.g-inner{min-width:680px}
+.g-head,.g-row{display:grid;grid-template-columns:96px 1fr;align-items:center}
+.g-head .days{display:flex}
+.g-head .days div{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding:4px 0}
+.g-row{height:46px;border-top:1px solid var(--line)}
+.g-row .lab{font-weight:600;font-size:14.5px}
+.track{position:relative;height:100%;display:flex}
+.track .day{flex:1;border-left:1px solid var(--line);position:relative}
+.track .day .off{position:absolute;right:0;top:0;bottom:0;width:20%;background:repeating-linear-gradient(45deg,#F1EFE9,#F1EFE9 4px,#fff 4px,#fff 8px)}
+.track .day .off.he{background:#FFF4DA}
+.bar-op{position:absolute;top:8px;height:30px;border-radius:5px;color:#fff;font-size:12px;font-family:var(--mono);display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bar-op.A{background:var(--A)} .bar-op.B{background:var(--B)}
+.bar-op.blk{background:#8A8F98;background:repeating-linear-gradient(45deg,#8A8F98,#8A8F98 5px,#9BA0A8 5px,#9BA0A8 10px)}
+.bar-op.conf{outline:3px solid var(--red);outline-offset:-1px;opacity:.85}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:820px){.result{grid-template-columns:1fr}}
+.r-card{border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+.r-card.ok{background:var(--green-soft)} .r-card.late{background:var(--red-soft)}
+.r-card b{font-family:var(--serif);font-size:1.1rem}
+.r-card .st2{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.r-card.ok .st2{color:var(--green)} .r-card.late .st2{color:var(--red)}
+.r-card p{margin:6px 0 0;font-size:15px}
+.mode-note{margin-top:14px;font-size:15px;padding:12px 16px;border-radius:8px;background:#F7F6F2}
+.mode-note.warn{background:var(--red-soft)}
+
+/* arquitetura */
+.arch{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.arch div{flex:1;min-width:96px;text-align:center;background:#fff;border:1.5px solid var(--teal);border-radius:8px;padding:12px 6px;font-family:var(--mono);font-size:12px;font-weight:600}
+.arch div.c{border-color:var(--amber)}
+.arch i{font-style:normal;color:var(--amber);font-weight:700}
+.loop{text-align:center;color:var(--amber);font-size:15px;border-top:2px solid var(--amber);border-radius:0 0 50% 50%/0 0 30px 30px;height:36px;margin:0 50px 10px;border-top:none;border-bottom:2px solid var(--amber)}
+.loop-t{text-align:center;color:#9A6A12;font-weight:600;font-size:15px;margin-bottom:12px}
+
+.ladder{display:flex;gap:4px;margin:22px 0;flex-wrap:wrap}
+.ladder div{flex:1;min-width:110px;padding:12px 10px;font-family:var(--mono);font-size:12px;text-align:center;font-weight:600;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.ladder .y{background:#F2C46B} .ladder .t{background:#9FD9DE}
+
+/* quiz */
+.quiz .qq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.quiz .qq p{font-weight:600;margin-bottom:10px}
+.quiz button.opt{display:block;width:100%;text-align:left;background:#F7F6F2;border:1px solid transparent;border-radius:7px;padding:8px 12px;margin:6px 0;font-family:var(--sans);font-size:15.5px;cursor:pointer;color:var(--ink)}
+.quiz button.opt:hover{border-color:#CFCBC0}
+.quiz button.opt.right{background:var(--green-soft);border-color:var(--green)}
+.quiz button.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.quiz .fb{font-size:15px;color:#2c3340;display:none;margin-top:8px;border-left:3px solid var(--slate);padding-left:12px}
+
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+dl.glos{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;font-size:16px}
+dl.glos dt{font-family:var(--mono);font-weight:600;color:var(--slate)}
+dl.glos dd{margin:0}
+@media(max-width:820px){dl.glos{grid-template-columns:1fr}dl.glos dd{margin-bottom:8px}}
+
+.synth{background:#16263A;color:#F4F1EA}
+.synth h2{color:#fff}
+.synth ol{font-size:1.15rem;padding-left:22px}
+.synth li{margin-bottom:12px}
+.synth li b{color:#F2C46B}
+
+/* placeholders */
+.img-placeholder{margin:26px 0}
+.brief{align-items:stretch!important;text-align:left!important;justify-content:flex-start!important;gap:14px!important;background:linear-gradient(180deg,#F7F9FB,#EEF2F6)!important}
+.brief-head{display:flex;gap:14px;align-items:flex-start}
+.brief-title{font-family:var(--serif);font-size:1.15rem;color:#2c3340;margin:0 0 4px;font-weight:600}
+.brief-size{font-size:.8rem;color:#6c757d;margin:4px 0 0}
+.brief-spec{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px;margin:0;font-size:.9rem;color:#3b4250;line-height:1.45}
+.brief-spec dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);padding-top:2px}
+.brief-spec dd{margin:0}
+.brief-spec dd.prompt{font-family:var(--mono);font-size:.78rem;background:#fff;border:1px solid #D9DEE4;border-radius:6px;padding:8px 10px;color:#4a515c}
+@media(max-width:600px){.brief-spec{grid-template-columns:1fr}}
+.pic img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 8px 24px rgba(30,36,48,.12)}
+.pic .placeholder-box{display:none!important}
+.pic.missing img{display:none}
+.pic.missing .placeholder-box{display:flex!important}
+.img-placeholder .placeholder-box{border:2px dashed #b0b8c1;background:#f4f6f8;border-radius:8px;padding:32px 24px;text-align:center;color:#6c757d;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.placeholder-icon{font-size:2rem}
+.placeholder-label{font-family:monospace;font-size:.85rem;background:#e9ecef;padding:4px 10px;border-radius:4px;color:#343a40;margin:0}
+.placeholder-hint{font-size:.8rem;color:#868e96;font-style:italic;max-width:380px;margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+
+.refs{font-size:14.5px;color:#3b4250}
+.refs li{margin-bottom:10px;text-align:left}
+.refs-note{font-size:14px;color:var(--muted)}
+.institutional-footer{background:#fff;border-top:1px solid var(--line);padding:28px 24px;text-align:center;font-size:13px;color:#4a515c}
+.institutional-footer p{margin:0}
+.sim-tag{font-family:var(--mono);font-size:11px;background:var(--red-soft);color:var(--red);padding:2px 8px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+
+/* prática */
+.practice{background:linear-gradient(180deg,#F3F6F9 0%,var(--bg) 100%)}
+.cycle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 6px;counter-reset:c}
+.cycle div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;position:relative}
+.cycle div:not(:last-child)::after{content:"›";position:absolute;right:-10px;top:38%;color:var(--amber);font-weight:700;font-size:20px;z-index:2}
+.cycle b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--slate);color:#fff;align-items:center;justify-content:center;font-size:14px}
+.cycle h5{margin:8px 0 4px;font-size:15px}
+.cycle p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.4}
+.cycle-loop{text-align:center;color:#9A6A12;font-weight:600;font-size:15px}
+@media(max-width:900px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle div::after{display:none}}
+.explode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:center;background:#16263A;color:#F4F1EA;border-radius:16px;padding:30px;margin:36px 0}
+.ex-num span{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;color:#F2C46B;line-height:1;display:block}
+.ex-num small{font-size:14px;color:#AFBCCB}
+.explode p{color:#D6DEE8;font-size:16.5px}
+.explode b{color:#fff}
+@media(max-width:820px){.explode{grid-template-columns:1fr}}
+.race{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(30,36,48,.07)}
+.race-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.race-lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.btn.play{font-size:16px;padding:12px 20px;margin-bottom:8px}
+.scen-desc{font-size:15px;color:#3b4250;background:#F7F6F2;border-radius:8px;padding:10px 14px;margin:6px 0 16px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;margin-bottom:12px}
+.lane-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.lane-h h5{margin:0;font-family:var(--serif);font-size:1.1rem}
+.lane-h h5 small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13.5px;margin-left:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:20px;background:#F1F0EC}
+.chip.good{background:var(--green-soft);color:var(--green)}.chip.bad{background:var(--red-soft);color:var(--red)}
+.mg{position:relative;overflow-x:auto}
+.mg-in{min-width:640px;position:relative}
+.mg-days{display:grid;margin-left:74px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.mg-days div{border-left:1px solid var(--line);padding-left:3px}
+.mg-row{display:flex;align-items:center;height:20px}
+.mg-row .l{width:74px;font-size:12.5px;color:#3b4250;flex:none}
+.mg-row .t{position:relative;flex:1;height:16px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--d) - 1px),var(--line) calc(var(--d) - 1px),var(--line) var(--d))}
+.mb{position:absolute;top:1px;height:14px;border-radius:3px;font-family:var(--mono);font-size:9.5px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.mb.ok{background:var(--slate)}.mb.late{background:var(--red)}.mb.su{background:#B8BEC6}
+.mb.blk{background:repeating-linear-gradient(45deg,#5E636B,#5E636B 3px,#7A8089 3px,#7A8089 6px)}
+.mb.mrp{background:rgba(45,95,138,.3);border:1px solid rgba(45,95,138,.5);color:transparent}
+.veil{position:absolute;top:0;bottom:0;right:0;background:rgba(255,255,255,.86);pointer-events:none}
+.phead{position:absolute;top:0;bottom:0;width:2px;background:var(--amber);pointer-events:none}
+.kpi-title{font-family:var(--serif);font-size:1.25rem;margin:22px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}
+@media(max-width:820px){.kpis{grid-template-columns:1fr}}
+.kpi h6{margin:0 0 6px;font-size:14px;font-weight:700}
+.kpi h6 small{font-weight:400;color:var(--muted)}
+.kr{display:grid;grid-template-columns:104px minmax(0,1fr) 72px;align-items:center;gap:8px;margin:3px 0;font-size:13px}
+.kr .bk{height:16px;background:#F1F0EC;border-radius:4px;overflow:hidden}
+.kr .bk i{display:block;height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.kr .v{font-family:var(--mono);font-size:12.5px;text-align:right;white-space:nowrap}
+.kr.best .v{font-weight:700;color:var(--green)}
+.insight{margin-top:18px;background:var(--amber-soft);border-radius:10px;padding:14px 18px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.kr .bk i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="institutional-header">
+  <div class="header-identity"><b>Gestão de Manutenção</b> · Prof. Alejandro Martins<br><span>Engenharia de Produção · CEng · UFPel</span></div>
+  <nav class="header-nav">
+    <a href="#ebom">EBOM</a><a href="#mbom">MBOM</a><a href="#aps">APS</a><a href="#caso1">Caso 1</a><a href="#caso2">Caso 2</a><a href="#pratica">Na prática</a><a href="#quiz">Quiz</a>
+  </nav>
+  <div class="logos"><img src="img/logo-ufpel.png" alt="Brasão da Universidade Federal de Pelotas"><img src="img/logo-ceng.png" alt="Logo do CEng – UFPel"></div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Engenharia industrializável · Engineer-to-Order</div>
+    <h1>O desenho precisa virar fábrica</h1>
+    <p class="hero-sub">Palestra do engenheiro sênior Graseano Schulze em 27/11/26· obrigado!</p>
+    <p class="dek">EBOM, MBOM e APS são o caminho que leva um desenho tecnicamente correto até uma ordem que a fábrica consegue executar, na data prometida ao cliente. Nesta página, cada conceito vem acompanhado de um caso de chão de fábrica simulado, com e sem a ferramenta.</p>
+    <div class="chain">
+      <span>Requisito do cliente</span><i>›</i><span>Projeto</span><i>›</i><span>EBOM</span><i>›</i><span class="hot">MBOM</span><i>›</i><span>Roteiro</span><i>›</i><span>Operações</span><i>›</i><span>Pacotes de produção</span>
+    </div>
+    <div class="credits">
+      <div><small>Disciplina</small>Gestão de Manutenção · Prof. Alejandro Martins</div>
+      <div><small>Palestra</small>Engenheiro sênior Graseano Schulze · Inteligência Operacional</div>
+      <div><small>Data</small>27 de novembro de 2026 · CEng · UFPel</div>
+    </div>
+    <p class="credit">Material ampliado com literatura e documentação técnica (referências ao final). Os casos e números são <b>simulados</b>, para fins didáticos.</p>
+  </div>
+</div>
+
+<!-- IDEIA CENTRAL -->
+<section>
+  <div class="wrap narrow">
+    <span class="sec-label">A ideia central</span>
+    <h2>Desenhar uma peça é diferente de saber fabricá-la</h2>
+    <p class="lead-p">A engenharia de produto entrega um desenho que funciona. A fábrica precisa saber em que ordem montar, com qual matéria-prima, em qual máquina, quanto tempo leva e quando cada coisa precisa chegar. Esse intervalo entre o desenho e a execução costuma ser subestimado, e é ali que ficam os atrasos, os retrabalhos e as compras erradas.</p>
+    <div class="pull">“Um desenho tecnicamente correto ainda não é necessariamente uma instrução industrialmente executável.”<small>Slide da palestra (Schulze, 2026)</small></div>
+    <p>Três ferramentas organizam essa passagem:</p>
+    <div class="grid3">
+      <div class="card"><span class="tag">O que é o produto</span><h4>EBOM</h4><p>A lista de materiais <b>de engenharia</b>, que descreve o produto como foi projetado.</p></div>
+      <div class="card"><span class="tag">Como ele é construído</span><h4>MBOM</h4><p>A lista de materiais <b>de manufatura</b>, que reorganiza o produto na sequência em que será fabricado.</p></div>
+      <div class="card"><span class="tag">Quando e onde</span><h4>APS</h4><p>O <b>planejamento e programação avançados</b>, que montam uma sequência que caiba na capacidade real da fábrica.</p></div>
+    </div>
+    <div class="callout amber">
+      <h4>A frase que abriu a palestra</h4>
+      <p>A tecnologia não conserta um processo ruim, apenas o digitaliza (Schulze, 2026). Por isso a ordem importa: primeiro processo, cadastro e disciplina; depois dados, integração e automação.</p>
+    </div>
+    <div class="ladder">
+      <div class="y">PROCESSO</div><div class="y">CADASTRO</div><div class="y">DISCIPLINA</div><div class="t">DADOS</div><div class="t">INTEGRAÇÃO</div><div class="t">AUTOMAÇÃO</div>
+    </div>
+  </div>
+</section>
+
+<!-- ETO -->
+<section id="eto">
+  <div class="wrap narrow">
+    <span class="sec-label">Contexto · onde o pedido entra</span>
+    <h2>Engenharia sob pedido: o projeto começa depois da venda</h2>
+    <p>As empresas se diferenciam pelo ponto em que o pedido do cliente entra na cadeia. Na fabricação para estoque (MTS), o cliente compra algo que já está pronto. Na montagem sob pedido (ATO), os módulos já existem e só a montagem final espera o pedido. Na fabricação sob pedido (MTO), o projeto existe, mas a produção só começa com o pedido. Na <b>engenharia sob pedido (ETO, <i>Engineer-to-Order</i>)</b>, até o projeto depende do cliente: o ponto de desacoplamento do pedido fica na fase de projeto e engenharia (Theradapuzha Mathew et al., 2023; Stadtler; Kilger; Meyr, 2015).</p>
+    <div class="strat">
+      <div><b>MTS</b><div class="bar"><span class="f" style="flex:4"></span><span class="c" style="flex:.4"></span></div><small>Fabricar para estoque. O cliente só espera a entrega.</small></div>
+      <div><b>ATO</b><div class="bar"><span class="f" style="flex:3"></span><span class="c" style="flex:1.2"></span></div><small>Montar sob pedido a partir de módulos padronizados.</small></div>
+      <div><b>MTO</b><div class="bar"><span class="f" style="flex:1.5"></span><span class="c" style="flex:3"></span></div><small>Fabricar sob pedido com projeto já existente.</small></div>
+      <div class="eto"><b>ETO</b><div class="bar"><span class="f" style="flex:.3"></span><span class="c" style="flex:4"></span></div><small>Projetar, comprar e fabricar a partir do pedido.</small></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:-12px">Cinza: etapas feitas antes do pedido. Âmbar: etapas que dependem do pedido do cliente.</p>
+    <p>Em ETO, o prazo total soma engenharia, compras e produção, e as três etapas se sobrepõem. A fábrica frequentemente começa a cortar a estrutura enquanto a engenharia ainda detalha o painel elétrico. Na literatura, a definição da data de entrega antes da confirmação do pedido aparece como um processo de alta importância estratégica para essas empresas (Bhalla; Alfnes; Hvolby, 2023).</p>
+    <div class="callout">
+      <h4>Por que ETO é o caso mais difícil</h4>
+      <p>Um levantamento da literatura sobre planejamento e programação em ETO agrupou os desafios em quatro categorias e concluiu que a capacidade de <b>replanejar e reprogramar</b> é um requisito crítico para lidar com a incerteza desse ambiente (Theradapuzha Mathew; Johansson, 2023). Por isso EBOM, MBOM e APS precisam estar conectados: cada revisão de projeto mexe na lista de materiais, no roteiro e na programação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EBOM -->
+<section id="ebom">
+  <div class="wrap narrow">
+    <span class="sec-label">Conceito 1</span>
+    <h2>EBOM: o produto como foi projetado</h2>
+    <p>A <b>EBOM (Engineering Bill of Materials)</b> nasce na engenharia, geralmente gerada pelas próprias ferramentas de CAD, e é mantida no PLM (PTC, 2023). Ela organiza o produto por <b>função</b> (estrutura, câmara térmica, porta, controle) e responde à pergunta <i>“o que a engenharia projetou?”</i>. Traz especificações, normas, tolerâncias e o nível de revisão de cada item (PTC, 2023).</p>
+    <p>A EBOM é necessária, mas não basta para a fábrica. Ela não diz que a chapa lateral é cortada de uma chapa bruta de 2000 × 1000 mm, nem que as resistências só podem ser instaladas depois da solda, nem que a montagem consome arame, gás e tinta. A documentação técnica do setor resume a divisão assim: a EBOM diz <i>o que entra</i> no produto, e a MBOM diz <i>como ele é construído</i> (Siemens, 2026; Siemens, s.d.a).</p>
+  </div>
+</section>
+
+<!-- MBOM -->
+<section id="mbom">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="sec-label">Conceito 2</span>
+      <h2>MBOM: o mesmo produto, na ordem em que a fábrica o constrói</h2>
+      <p>A <b>MBOM (Manufacturing Bill of Materials)</b> é derivada da EBOM pela engenharia de processos. Ela reagrupa os itens em <b>subconjuntos que existem fisicamente no chão de fábrica</b> e acrescenta o que a engenharia de produto não precisa enxergar: matéria-prima bruta, consumíveis, embalagem e kits por posto. Junto com o <b>roteiro</b> (também chamado de <i>bill of process</i>), ela informa o que fazer e como fazer (Siemens, s.d.a).</p>
+      <p><b>Passe o mouse</b> sobre um item para ver onde ele aparece na outra estrutura. Os itens marcados como <span class="only">só MBOM</span> não existem na EBOM.</p>
+    </div>
+
+    <div class="bom-wrap" id="bomwrap">
+      <div class="bom">
+        <h4>EBOM · Forno FT-900 rev. B</h4>
+        <div class="q">Organizada por função · dona: Engenharia de Produto</div>
+        <ul>
+          <li><span class="node grp">Forno de tratamento térmico FT-900</span>
+            <ul>
+              <li><span class="node grp">1. Estrutura e carcaça</span>
+                <ul>
+                  <li><span class="node" data-p="lat">Chapa lateral 3 mm (×2)</span></li>
+                  <li><span class="node" data-p="teto">Chapa do teto 3 mm</span></li>
+                  <li><span class="node" data-p="perf">Perfis da base (×4)</span></li>
+                </ul></li>
+              <li><span class="node grp">2. Câmara térmica</span>
+                <ul>
+                  <li><span class="node" data-p="tij">Tijolo refratário (×120)</span></li>
+                  <li><span class="node" data-p="fib">Manta de fibra cerâmica</span></li>
+                  <li><span class="node" data-p="res">Resistências 6 kW (×6)</span></li>
+                </ul></li>
+              <li><span class="node grp">3. Porta</span>
+                <ul>
+                  <li><span class="node" data-p="cport">Chapa da porta 3 mm</span></li>
+                  <li><span class="node" data-p="dob">Dobradiças (×2)</span></li>
+                  <li><span class="node" data-p="ved">Vedação</span></li>
+                </ul></li>
+              <li><span class="node grp">4. Controle</span>
+                <ul>
+                  <li><span class="node" data-p="ctrl">Controlador de temperatura</span></li>
+                  <li><span class="node" data-p="term">Termopares tipo K (×2)</span></li>
+                  <li><span class="node" data-p="elet">Contator, disjuntor e cabos</span></li>
+                </ul></li>
+            </ul></li>
+        </ul>
+      </div>
+
+      <div class="bom">
+        <h4>MBOM · Forno FT-900 pronto para expedir</h4>
+        <div class="q">Organizada por sequência de montagem · dona: Engenharia de Processos</div>
+        <ul>
+          <li><span class="node grp">Forno FT-900 testado e embalado</span>
+            <ul>
+              <li><span class="node" data-p="emb">Embalagem, manual e etiqueta</span><span class="only">só MBOM</span></li>
+              <li><span class="st">POSTO 4</span><span class="node grp">Montagem final e teste</span>
+                <ul>
+                  <li><span class="node" data-p="res">Resistências 6 kW (×6)</span> <small style="color:var(--muted)">entram depois da solda</small></li>
+                  <li><span class="node grp">Kit elétrico pré-montado</span><span class="only">só MBOM</span>
+                    <ul>
+                      <li><span class="node" data-p="ctrl">Controlador de temperatura</span></li>
+                      <li><span class="node" data-p="term">Termopares tipo K (×2)</span></li>
+                      <li><span class="node" data-p="elet">Contator, disjuntor e cabos</span></li>
+                    </ul></li>
+                  <li><span class="node grp">Porta montada</span>
+                    <ul>
+                      <li><span class="node" data-p="cport">Chapa da porta (cortada e dobrada)</span></li>
+                      <li><span class="node" data-p="dob">Dobradiças (×2)</span></li>
+                      <li><span class="node" data-p="ved">Vedação</span></li>
+                    </ul></li>
+                  <li><span class="st">POSTO 3</span><span class="node grp">Câmara isolada</span><span class="only">só MBOM</span>
+                    <ul>
+                      <li><span class="node" data-p="tij">Tijolo refratário (×120)</span></li>
+                      <li><span class="node" data-p="fib">Manta de fibra cerâmica</span></li>
+                      <li><span class="st">POSTO 2</span><span class="node grp">Carcaça soldada e pintada</span><span class="only">só MBOM</span>
+                        <ul>
+                          <li><span class="node" data-p="perf">Perfis da base (×4)</span></li>
+                          <li><span class="node" data-p="cons">Arame, gás e tinta</span><span class="only">só MBOM</span></li>
+                          <li><span class="st">POSTO 1</span><span class="node grp">Peças cortadas e dobradas</span>
+                            <ul>
+                              <li><span class="node" data-p="lat">Lateral (×2)</span>, <span class="node" data-p="teto">teto</span>, <span class="node" data-p="cport">porta</span></li>
+                              <li><span class="node" data-p="bruta">Chapa bruta 3 mm 2000×1000</span><span class="only">só MBOM</span></li>
+                            </ul></li>
+                        </ul></li>
+                    </ul></li>
+                </ul></li>
+            </ul></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="narrow">
+      <h3>O que mudou de uma estrutura para a outra</h3>
+      <div class="tbl-scroll"><table>
+        <tr><th>Aspecto</th><th>EBOM</th><th>MBOM</th></tr>
+        <tr><td>Pergunta que responde</td><td>O que é o produto?</td><td>Como e em que ordem ele é feito?</td></tr>
+        <tr><td>Organização</td><td>Por função e sistemas</td><td>Por posto, subconjunto e sequência</td></tr>
+        <tr><td>Onde vive</td><td>CAD e PLM</td><td>PLM e ERP (alimenta MRP e APS)</td></tr>
+        <tr><td>Itens típicos</td><td>Peças acabadas, especificações e revisão</td><td>Matéria-prima bruta, consumíveis, kits, embalagem e subconjuntos intermediários</td></tr>
+        <tr><td>Quem usa</td><td>Projeto, qualidade e cliente</td><td>PCP, compras, almoxarifado e produção</td></tr>
+        <tr><td>Erro típico quando falta</td><td>Produto fora da especificação</td><td>Compra errada, falta na linha, montagem fora de sequência</td></tr>
+      </table></div>
+      <div class="callout teal">
+        <h4>Ponto de atenção</h4>
+        <p>EBOM e MBOM não são documentos independentes. São duas visões do mesmo produto que precisam continuar sincronizadas. Quando a engenharia revisa o projeto, alguém precisa comparar as duas estruturas, identificar o que ficou fora de sincronia e atualizar a manufatura (Siemens, 2026). Esse ponto aparece no Caso 2.</p>
+      </div>
+      <figure class="img-placeholder pic" data-img-path="img/forno-industrial-montagem.jpg">
+        <img src="img/forno-industrial-montagem.jpg" alt="A carcaça já soldada, o painel ainda no papel — Em ETO a fábrica trabalha sobre um projeto ainda em movimento: a carcaça já passou pela solda enquanto o kit elétrico espera na bancada, cada item no seu subconjunto da MBOM." onerror="this.parentNode.classList.add('missing')">
+        <div class="placeholder-box brief" style="min-height:320px">
+          <div class="brief-head"><span class="placeholder-icon">🖼</span><div><p class="brief-title">A carcaça já soldada, o painel ainda no papel</p><p class="placeholder-label">[ Coloque aqui: img/forno-industrial-montagem.jpg ]</p><p class="brief-size">Foto · 1600 × 1000 px · paisagem · .jpg</p></div></div>
+          <dl class="brief-spec"><dt>Cena</dt><dd>Forno industrial de tratamento térmico (tipo câmara, ±1,5 m de altura) no meio da montagem: carcaça de aço soldada e pintada em cinza-grafite, porta aberta mostrando a câmara já revestida com tijolos refratários claros e manta de fibra cerâmica branca nas bordas.</dd><dt>Enquadramento</dt><dd>Plano médio em 3/4, câmera na altura do peito. O forno ocupa 60% do quadro, à esquerda; à direita, desfocada, uma bancada com o kit elétrico ainda separado em caixas plásticas etiquetadas (é a MBOM "de verdade").</dd><dt>Luz e cor</dt><dd>Luz de galpão fria vindo de cima e um ponto quente laranja de um esmerilhador ao fundo. Tons dominantes: cinza, azul-aço e o branco do refratário.</dd><dt>Precisa aparecer</dt><dd>Etiqueta de ordem de produção presa na carcaça (ex.: "OP 2611 · FT-900 · rev. B"); resistências ainda fora do forno, em cima de um carrinho — elas só entram na montagem final.</dd><dt>Evitar</dt><dd>Logomarcas de fabricantes reais, rostos identificáveis, pessoas sem EPI.</dd><dt>Prompt (IA)</dt><dd class="prompt">Industrial heat treatment chamber furnace under assembly in a metalworking shop, welded grey steel housing, open door showing light refractory bricks and white ceramic fiber insulation, heating elements waiting on a cart beside it, blurred workbench with labeled plastic bins of electrical parts, production order tag on the housing, cold overhead factory lighting with warm orange grinder sparks in background, three-quarter view, documentary photography, no logos, no faces</dd></dl>
+        </div>
+        <figcaption>Figura 1. Em ETO a fábrica trabalha sobre um projeto ainda em movimento: a carcaça já passou pela solda enquanto o kit elétrico espera na bancada, cada item no seu subconjunto da MBOM.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- APS -->
+<section id="aps">
+  <div class="wrap narrow">
+    <span class="sec-label">Conceito 3</span>
+    <h2>APS: um plano que respeita a capacidade da fábrica</h2>
+    <p>O <b>APS (Advanced Planning and Scheduling)</b> é o software de apoio ao PCP que decide quais ordens podem ser produzidas, em que sequência, em quais recursos e com que prazo. Sua ideia central é a <b>capacidade finita</b>: se uma máquina tem seis horas livres na segunda-feira, a programação não pode alocar oito. Dependendo da solução e da configuração, ele também considera materiais, turnos, operadores, ferramentas, tempos de preparação (<i>setup</i>) e dependências entre operações (Stadtler; Kilger; Meyr, 2015; Siemens, s.d.b).</p>
+    <div class="tbl-scroll"><table>
+      <tr><th>Ferramenta</th><th>Pergunta que ajuda a responder</th></tr>
+      <tr><td><b>ERP</b></td><td>Quais pedidos, estoques, compras e ordens estão registrados?</td></tr>
+      <tr><td><b>MRP</b></td><td>Quais materiais serão necessários, em que quantidades e em que datas?</td></tr>
+      <tr><td><b>APS</b></td><td>Com os materiais e recursos disponíveis, qual sequência é viável e quando cada ordem termina?</td></tr>
+    </table></div>
+    <p>O MRP clássico explode a lista de materiais contra a demanda, mas parte do princípio de que a capacidade é <b>infinita</b>: calcula as datas pelos tempos-padrão e não verifica se a máquina já está ocupada. Em um ERP de mercado, o modo infinito considera apenas o tempo em turno, enquanto o modo APS verifica se a equipe e as máquinas estão em turno e livres de outra demanda (Infor, s.d.). Por isso, o resultado do MRP é ponto de partida, e o APS transforma esse plano em uma programação que o chão de fábrica consegue cumprir.</p>
+    <p>Os sistemas de planejamento avançado organizam essas decisões em níveis, do planejamento mestre à programação de curto prazo (Stadtler; Kilger; Meyr, 2015):</p>
+    <div class="grid2">
+      <div class="card"><span class="tag">Horizonte de semanas a meses</span><h4>Planejamento</h4><p>Identifica sobrecargas por setor e avalia alternativas, como turno extra, terceirização ou nova data com o cliente.</p></div>
+      <div class="card"><span class="tag">Horizonte de horas a dias</span><h4>Programação</h4><p>Ordena as operações por máquina, dia e horário, e simula o efeito de uma parada ou de um pedido urgente antes de confirmar a sequência.</p></div>
+    </div>
+    <div class="callout amber">
+      <h4>APS em ETO: a pergunta que vem antes da máquina</h4>
+      <p>Antes de saber se a máquina está livre, é preciso saber <b>quando a engenharia libera o desenho</b> e <b>quando chega o componente crítico</b>. Enquanto o projeto não está definido, faz sentido estimar a carga por projeto ou por setor. À medida que desenhos, MBOM e roteiros são liberados, o PCP detalha a programação. Se houver revisão de projeto, o sistema precisa mostrar quais operações e prazos foram afetados (Theradapuzha Mathew; Johansson, 2023).</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASO 1 -->
+<section id="caso1">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="sec-label">Aplicação no chão de fábrica · Caso 1 <span class="sim-tag">simulado</span></span>
+      <h2>Dois fornos, uma máquina de corte e seis horas</h2>
+      <p>Uma fábrica de fornos industriais sob encomenda tem dois pedidos na semana. Os dois passam pelo mesmo roteiro (corte, dobra, solda e montagem), com turno das 8h às 16h. Na segunda-feira, a máquina de corte tem <b>duas horas reservadas para manutenção preventiva</b>, das 8h às 10h. Sobram seis horas e cada operação precisa ser feita sem interrupção.</p>
+      <div class="tbl-scroll"><table>
+        <tr><th>Pedido</th><th>Corte</th><th>Dobra</th><th>Solda</th><th>Montagem</th><th>Prazo de entrega</th></tr>
+        <tr><td><b style="color:var(--A)">Forno A · FT-900</b></td><td>5 h</td><td>4 h</td><td>8 h</td><td>6 h</td><td>quinta-feira</td></tr>
+        <tr><td><b style="color:var(--B)">Forno B · FT-600</b></td><td>4 h</td><td>3 h</td><td>6 h</td><td>8 h</td><td>sexta-feira</td></tr>
+      </table></div>
+      <p>O corte de A (5 h) e o de B (4 h) não cabem juntos nas seis horas de segunda. Qual pedido deve ir primeiro? A intuição costuma escolher o mais curto. Teste no simulador.</p>
+
+      <div class="vs">
+        <div class="sem"><h4>Sem MBOM e sem APS</h4>
+          <ol>
+            <li>O PCP recebe a EBOM e cadastra no ERP. A chapa bruta e os consumíveis não estão na estrutura, então o MRP não gera a compra.</li>
+            <li>O MRP calcula as datas com capacidade infinita e o Comercial confirma quinta e sexta.</li>
+            <li>Na segunda, os dois cortes disputam a máquina. O supervisor escolhe o mais curto (B) “para andar”.</li>
+            <li>Na quarta descobre-se que o forno A vai atrasar. Ninguém sabe dizer quanto, nem o motivo.</li>
+          </ol></div>
+        <div class="com"><h4>Com MBOM e APS</h4>
+          <ol>
+            <li>A engenharia de processos deriva a MBOM: chapa bruta, kit elétrico e consumíveis entram na estrutura e no MRP.</li>
+            <li>O roteiro traz os tempos por posto, e o APS programa com capacidade finita, considerando a manutenção.</li>
+            <li>O APS compara as duas sequências e mostra que <b>A primeiro</b> entrega os dois fornos no prazo.</li>
+            <li>Quando algo muda, o PCP simula antes de decidir e informa o Comercial com dados.</li>
+          </ol></div>
+      </div>
+    </div>
+
+    <div class="sim" id="sim">
+      <div class="controls">
+        <div class="ctl-group">
+          <h5>1 · Decisão do PCP</h5>
+          <div>Sequência no corte:</div>
+          <div class="seg" id="segSeq"><button data-v="AB" class="on">A primeiro</button><button data-v="BA">B primeiro</button></div>
+          <div>Lógica de capacidade:</div>
+          <div class="seg" id="segMode"><button data-v="fin" class="on">Finita (APS)</button><button data-v="inf">Infinita (MRP clássico)</button></div>
+          <div style="margin-top:6px"><button class="btn" id="btnBest">Deixar o APS escolher a sequência</button></div>
+        </div>
+        <div class="ctl-group">
+          <h5>2 · O que pode dar errado na semana</h5>
+          <label class="chk"><input type="checkbox" id="cEng"> A engenharia libera o desenho do forno A com 2 dias de atraso (só na quarta)</label>
+          <label class="chk"><input type="checkbox" id="cComp"> O controlador de temperatura do forno B só chega na sexta às 10h</label>
+          <label class="chk"><input type="checkbox" id="cQuebra"> A máquina de corte quebra e fica parada a terça inteira</label>
+          <h5 style="margin-top:12px">3 · Alternativa</h5>
+          <label class="chk"><input type="checkbox" id="cHe" style="accent-color:var(--green)"> Autorizar hora extra na montagem (+2 h por dia, até 18h)</label>
+          <button class="btn ghost" id="btnReset" style="margin-top:6px">Voltar ao cenário inicial</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span style="--c:var(--A)">Forno A</span><span style="--c:var(--B)">Forno B</span><span style="--c:#8A8F98">Manutenção ou parada</span><span style="--c:#F1EFE9">Fora do turno</span><span style="--c:#FFF4DA">Hora extra</span>
+      </div>
+      <div class="gantt"><div class="g-inner" id="gantt"></div></div>
+      <div class="result" id="result"></div>
+      <div class="mode-note" id="note"></div>
+    </div>
+
+    <div class="narrow" style="margin-top:30px">
+      <h3>O que observar no simulador</h3>
+      <ul>
+        <li><b>A regra do “mais curto primeiro” falha aqui.</b> Com B primeiro, o corte de A vai para terça e empurra a solda de A, que precisa de um dia inteiro. O forno A termina na sexta e perde o prazo de quinta.</li>
+        <li><b>Capacidade infinita esconde o problema.</b> No modo MRP clássico, as barras com contorno vermelho ocupam o mesmo recurso ao mesmo tempo. A data no papel fica ótima, mas não pode ser cumprida.</li>
+        <li><b>Nem todo atraso se resolve com sequência.</b> Se a engenharia atrasar dois dias, o forno A atrasa em qualquer ordem. O valor do APS está em mostrar isso na segunda-feira, não na quinta.</li>
+        <li><b>Alternativas têm custo.</b> Se o controlador de B atrasar, a hora extra na montagem recupera o prazo. A decisão passa a ser econômica (custo da hora extra contra multa ou cliente insatisfeito), tomada com números.</li>
+      </ul>
+      <div class="callout">
+        <h4>A pergunta para qualquer demonstração de APS</h4>
+        <p>“Se a engenharia atrasar dois dias, faltar um componente e a máquina gargalo parar amanhã, quais entregas ficam comprometidas, por quê e que alternativas temos?” Marque as três caixas no simulador: ele responde essas três coisas. Um APS de verdade precisa fazer o mesmo, para que Comercial, Engenharia, Compras, PCP e Manutenção decidam a partir do mesmo plano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASO 2 -->
+<section id="caso2">
+  <div class="wrap narrow">
+    <span class="sec-label">Aplicação no chão de fábrica · Caso 2 <span class="sim-tag">simulado</span></span>
+    <h2>A revisão de projeto que chegou na terça</h2>
+    <p>Uma empresa monta <b>painéis elétricos de comando sob encomenda</b> para uma indústria de alimentos. O pedido está na segunda semana: a estrutura metálica já foi cortada e a montagem da parte de controle começou. Na terça, o cliente pede para trocar o motor da esteira de 15 kW para 22 kW. A engenharia emite a revisão C do projeto.</p>
+    <p>A mudança parece pequena, mas mexe em vários itens. O inversor de frequência sobe de 15 para 22 kW, o disjuntor muda, o cabo de potência passa de 6 para 10 mm² e o painel precisa de mais ventilação. O inversor novo tem prazo de compra de 10 dias úteis.</p>
+
+    <div class="vs">
+      <div class="sem"><h4>Sem integração entre EBOM, MBOM e APS</h4>
+        <ol>
+          <li>A engenharia atualiza o desenho e avisa por e-mail. Compras e PCP leem em dias diferentes.</li>
+          <li>O ERP ainda tem a estrutura antiga. O almoxarifado separa o kit com o inversor de 15 kW.</li>
+          <li>O montador descobre a diferença na bancada, ao comparar com o desenho novo. A montagem de potência para.</li>
+          <li>Compras emite o pedido do inversor com uma semana de atraso. O cabo de 6 mm² já foi cortado e vira sucata.</li>
+          <li>O Comercial só fica sabendo do novo prazo quando o cliente liga.</li>
+        </ol></div>
+      <div class="com"><h4>Com a revisão propagada</h4>
+        <ol>
+          <li>A revisão C atualiza a EBOM no PLM. A comparação EBOM × MBOM aponta o que ficou desatualizado: o <b>kit de potência</b>, a <b>operação 30</b> (montagem de potência) e a <b>operação 50</b> (teste).</li>
+          <li>A MBOM é atualizada, e o MRP cancela a necessidade antiga e gera a nova, com prazo de 10 dias.</li>
+          <li>O APS reprograma: antecipa a montagem de controle e da porta e deixa uma janela reservada para a potência quando o inversor chegar.</li>
+          <li>O PCP leva ao Comercial a nova data provável e o custo de alternativas, como frete expresso ou teste em duas etapas.</li>
+        </ol></div>
+    </div>
+
+    <h3>Mapa de impacto da revisão C</h3>
+    <div class="tbl-scroll"><table>
+      <tr><th>Item da EBOM alterado</th><th>Onde aparece na MBOM</th><th>Operação afetada</th><th>Efeito no plano</th></tr>
+      <tr><td>Inversor 15 → 22 kW</td><td>Kit de potência</td><td>Op. 30 · montagem de potência</td><td>Compra nova, prazo de 10 dias úteis (crítico)</td></tr>
+      <tr><td>Disjuntor do motor</td><td>Kit de potência</td><td>Op. 30</td><td>Disponível em estoque</td></tr>
+      <tr><td>Cabo 6 → 10 mm²</td><td>Kit de cabos cortados</td><td>Op. 20 · corte e identificação de cabos</td><td>Recortar. O cabo antigo volta ao estoque se ainda não tiver sido cortado</td></tr>
+      <tr><td>Ventilação do painel</td><td>Porta montada</td><td>Op. 10 · furação da porta</td><td>Refazer a furação antes da pintura</td></tr>
+      <tr><td>Parâmetros do inversor</td><td>Não entra na MBOM</td><td>Op. 50 · teste funcional</td><td>Atualizar o procedimento de teste</td></tr>
+    </table></div>
+
+    <h3>Números do caso simulado</h3>
+    <div class="tbl-scroll"><table>
+      <tr><th>Indicador</th><th>Sem integração</th><th>Com integração</th></tr>
+      <tr><td>Tempo até Compras pedir o inversor</td><td>5 dias úteis</td><td>No mesmo dia</td></tr>
+      <tr><td>Horas de montagem paradas ou refeitas</td><td>14 h</td><td>2 h</td></tr>
+      <tr><td>Material sucateado</td><td>Cabo de 6 mm² já cortado</td><td>Nenhum: o kit foi bloqueado antes do corte</td></tr>
+      <tr><td>Atraso final em relação ao prazo original</td><td>≈ 15 dias úteis</td><td>≈ 9 dias úteis, informado ao cliente na terça</td></tr>
+    </table></div>
+    <p style="font-size:14.5px;color:var(--muted)">Valores hipotéticos, criados para fins didáticos. A diferença principal está no tempo entre a mudança e a decisão, não no software.</p>
+
+    <div class="callout red">
+      <h4>Por que o caso 2 é típico de ETO</h4>
+      <p>Em ETO o projeto continua mudando enquanto a fábrica já produz. A literatura sobre o tema trata o replanejamento como uma necessidade permanente, e não como exceção (Theradapuzha Mathew et al., 2023). Sem ligação entre EBOM, MBOM, roteiro e APS, cada revisão vira uma cadeia de e-mails. Com essa ligação, vira uma lista de impactos com responsável e prazo.</p>
+    </div>
+
+    <figure class="img-placeholder pic" data-img-path="img/painel-eletrico-bancada.jpg">
+        <img src="img/painel-eletrico-bancada.jpg" alt="O espaço vazio do inversor — O espaço vazio do inversor: com a programação reorganizada pelo APS, o restante do painel avança enquanto o componente da revisão C não chega." onerror="this.parentNode.classList.add('missing')">
+        <div class="placeholder-box brief" style="min-height:300px">
+          <div class="brief-head"><span class="placeholder-icon">🖼</span><div><p class="brief-title">O espaço vazio do inversor</p><p class="placeholder-label">[ Coloque aqui: img/painel-eletrico-bancada.jpg ]</p><p class="brief-size">Foto · 1600 × 1000 px · paisagem · .jpg</p></div></div>
+          <dl class="brief-spec"><dt>Cena</dt><dd>Painel elétrico de comando aberto, deitado sobre uma bancada antiestática: trilhos DIN com disjuntores, contatores e bornes já montados e identificados; no centro, um retângulo vazio na placa de montagem, com furação pronta e uma etiqueta amarela "AGUARDA INVERSOR 22 kW · rev. C".</dd><dt>Enquadramento</dt><dd>Vista de cima (plongée a 60°), painel preenchendo o quadro. No canto inferior, o desenho elétrico impresso com uma nuvem de revisão vermelha marcando a alteração.</dd><dt>Luz e cor</dt><dd>Luz branca de bancada, uniforme. Cores: cinza RAL 7035 do painel, cabos azuis e pretos, toque de amarelo na etiqueta e vermelho na nuvem de revisão.</dd><dt>Precisa aparecer</dt><dd>Bobina de cabo 10 mm² ao lado de um maço de cabos 6 mm² já cortados (o material que virou sucata no cenário "sem integração").</dd><dt>Evitar</dt><dd>Marcas comerciais legíveis nos componentes, painel energizado, mãos sem luva.</dd><dt>Prompt (IA)</dt><dd class="prompt">Top-down view of an open industrial electrical control panel on an antistatic workbench, DIN rails with breakers, contactors and labeled terminals, an empty rectangular space in the center with a yellow tag reading AWAITING INVERTER, printed electrical drawing with a red revision cloud in the corner, coil of thick cable next to a bundle of thinner pre-cut cables, even white light, realistic photo, no brand names</dd></dl>
+        </div>
+        <figcaption>Figura 2. O espaço vazio do inversor: com a programação reorganizada pelo APS, o restante do painel avança enquanto o componente da revisão C não chega.</figcaption>
+      </figure>
+  </div>
+</section>
+
+<!-- NA PRÁTICA -->
+<section id="pratica" class="practice">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="sec-label">Na prática · eficiência comparada <span class="sim-tag">simulado</span></span>
+      <h2>A mesma semana, quatro jeitos de programar</h2>
+      <p class="lead-p">Os softwares de APS fazem, em segundos, um trabalho que a planilha não consegue fazer: testar muitas sequências possíveis contra a capacidade real e escolher a que melhor cumpre os prazos. Para ver essa diferença, a fábrica dos fornos recebeu 10 pedidos para duas semanas, e os mesmos pedidos foram programados de quatro maneiras.</p>
+    </div>
+
+    <h3 class="narrow" style="margin-left:auto;margin-right:auto">Um ciclo de trabalho com APS</h3>
+    <div class="cycle">
+      <div><b>1</b><h5>Importa do ERP</h5><p>Pedidos, MBOM, roteiros, estoques e compras em aberto.</p></div>
+      <div><b>2</b><h5>Modela a fábrica</h5><p>Recursos, turnos, setups, manutenções e calendários.</p></div>
+      <div><b>3</b><h5>Sequencia</h5><p>Aplica regras de despacho ou um otimizador sobre milhões de combinações.</p></div>
+      <div><b>4</b><h5>Simula cenários</h5><p>O planejador ajusta no Gantt e compara: hora extra? outra ordem?</p></div>
+      <div><b>5</b><h5>Libera</h5><p>A sequência aprovada vai para o MES e para o chão de fábrica.</p></div>
+      <div><b>6</b><h5>Realimenta</h5><p>Apontamentos e paradas voltam e disparam o replanejamento.</p></div>
+    </div>
+    <p class="cycle-loop">↺ o ciclo recomeça a cada turno, a cada dia ou a cada evento importante</p>
+
+    <div class="explode">
+      <div class="ex-num"><span id="fact">3.628.800</span><small>sequências possíveis para 10 pedidos (10!)</small></div>
+      <div class="ex-txt">
+        <p>Com 10 pedidos, há mais de 3,6 milhões de ordens possíveis para colocá-los na fábrica. Uma pessoa que testasse <b>uma sequência por minuto, sem parar</b>, levaria cerca de <b>7 anos</b> para ver todas. Com 15 pedidos, seriam mais de um trilhão.</p>
+        <p>Por isso o APS não testa tudo: usa <b>regras de despacho</b> (como “o prazo mais cedo primeiro”) ou <b>algoritmos de busca local</b> que melhoram uma sequência passo a passo, as duas famílias de procedimentos mais usadas na programação prática (Pinedo, 2022). A literatura sobre ETO registra também o uso de algoritmos genéticos para esse tipo de problema (Neumann et al., 2024).</p>
+      </div>
+    </div>
+
+    <div class="race" id="race">
+      <div class="race-top">
+        <div>
+          <div class="race-lbl">Cenário da quinzena</div>
+          <div class="seg" id="segScen"><button data-v="none" class="on">Semana normal</button><button data-v="prev">Preventiva de 4 h na solda</button><button data-v="quebra">Quebra do corte na quarta</button></div>
+        </div>
+        <button class="btn play" id="btnPlay">▶ Rodar a quinzena</button>
+      </div>
+      <p class="scen-desc" id="scenDesc"></p>
+      <div id="lanes"></div>
+      <div class="legend">
+        <span style="--c:var(--slate)">Pedido entregue no prazo</span><span style="--c:var(--red)">Pedido atrasado</span><span style="--c:#B8BEC6">Setup no corte (troca de espessura)</span><span style="--c:#5E636B">Manutenção ou quebra</span><span style="--c:rgba(45,95,138,.3)">Plano MRP sobreposto</span>
+      </div>
+
+      <h4 class="kpi-title">Placar da quinzena</h4>
+      <div class="kpis" id="kpis"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="narrow">
+      <h3>O que cada método está fazendo</h3>
+      <div class="tbl-scroll"><table>
+        <tr><th>Método</th><th>Como decide</th><th>Ponto forte</th><th>Ponto cego</th></tr>
+        <tr><td><b>Planilha</b></td><td>Ordem de chegada dos pedidos (FIFO)</td><td>Simples, todos entendem</td><td>Ignora prazos e setups; não reage a paradas</td></tr>
+        <tr><td><b>MRP clássico</b></td><td>Soma os tempos de cada pedido, como se ele estivesse sozinho na fábrica</td><td>Calcula as necessidades de material</td><td>Capacidade infinita: promete datas que a fábrica não cumpre</td></tr>
+        <tr><td><b>APS com regra</b></td><td>Prazo mais cedo primeiro (EDD), com capacidade finita</td><td>Rápido e explicável</td><td>Não agrupa setups nem olha o conjunto</td></tr>
+        <tr><td><b>APS otimizado</b></td><td>Parte da regra EDD e testa trocas de posição até não melhorar mais (busca local)</td><td>Equilibra prazos, setups e manutenção</td><td>Depende de cadastro confiável; precisa de alguém que aprove</td></tr>
+      </table></div>
+      <p style="font-size:14.5px;color:var(--muted)">Regras de despacho e busca local conforme Pinedo (2022). Modelo didático: 4 recursos em série, turno de 8 h, setup de 1,5 h no corte ao trocar a espessura da chapa (3 mm ↔ 6 mm). Os tempos e prazos são fictícios; os algoritmos rodam de verdade no seu navegador.</p>
+      <figure class="img-placeholder pic" data-img-path="img/tela-aps-gantt.png">
+        <img src="img/tela-aps-gantt.png" alt="Como é a tela de um APS — Na prática o planejador trabalha sobre um Gantt: o APS propõe a sequência, a pessoa ajusta, simula e só então libera para o chão de fábrica." onerror="this.parentNode.classList.add('missing')">
+        <div class="placeholder-box brief" style="min-height:240px">
+          <div class="brief-head"><span class="placeholder-icon">🖼</span><div><p class="brief-title">Como é a tela de um APS</p><p class="placeholder-label">[ Coloque aqui: img/tela-aps-gantt.png ]</p><p class="brief-size">Captura de tela · 1920 × 1080 px · paisagem · .png</p></div></div>
+          <dl class="brief-spec"><dt>Cena</dt><dd>Tela de programação de um APS com o gráfico de Gantt: recursos nas linhas (corte, dobra, solda, montagem), dias nas colunas, ordens como barras coloridas, uma barra cinza listrada de manutenção e uma ordem atrasada destacada em vermelho.</dd><dt>Como obter</dt><dd>Capture a tela do demo público do frePPLe Community (código aberto) ou de uma licença acadêmica do software usado na disciplina, com dados fictícios. Recorte a barra do navegador.</dd><dt>Precisa aparecer</dt><dd>O painel lateral com a lista de ordens e as datas prometidas; se possível, uma janela de "simulação de cenário" aberta.</dd><dt>Evitar</dt><dd>Dados reais de clientes, nomes de empresas, credenciais na tela.</dd></dl>
+        </div>
+        <figcaption>Figura 3. Na prática o planejador trabalha sobre um Gantt: o APS propõe a sequência, a pessoa ajusta, simula e só então libera para o chão de fábrica.</figcaption>
+      </figure>
+
+      <div class="callout green">
+        <h4>Para a Gestão de Manutenção</h4>
+        <p>No cenário “Preventiva de 4 h na solda”, a planilha marca a preventiva num horário fixo, na terça às 8h, no meio do fluxo. O APS trata a preventiva como uma ordem com restrição de capacidade e procura a janela que menos atrapalha as entregas: encaixa a parada na segunda de manhã, quando a solda ainda está ociosa esperando o corte. No cenário de quebra, ele mantém as ordens já iniciadas e reprograma só as que ainda não foram cortadas. A manutenção deixa de ser vista como a área que “rouba capacidade” e passa a negociar janelas com o PCP usando dados.</p>
+      </div>
+      
+<figure class="img-placeholder pic" data-img-path="img/manutencao-preventiva-solda.jpg">
+        <img src="img/manutencao-preventiva-solda.jpg" alt="A preventiva que o APS encaixou na segunda de manhã — Para a Gestão de Manutenção, a preventiva é uma ordem como as outras: entra no APS como uma restrição de capacidade e pode ser encaixada onde menos prejudica as entregas." onerror="this.parentNode.classList.add('missing')">
+        <div class="placeholder-box brief" style="min-height:300px">
+          <div class="brief-head"><span class="placeholder-icon">🖼</span><div><p class="brief-title">A preventiva que o APS encaixou na segunda de manhã</p><p class="placeholder-label">[ Coloque aqui: img/manutencao-preventiva-solda.jpg ]</p><p class="brief-size">Foto · 1600 × 1000 px · paisagem · .jpg</p></div></div>
+          <dl class="brief-spec"><dt>Cena</dt><dd>Técnico de manutenção fazendo a preventiva de uma célula de solda (robô ou fonte MIG/MAG): painel de acesso aberto, troca do bico de contato e verificação do sistema de refrigeração. Ao lado, prancheta ou tablet com o checklist da ordem de manutenção.</dd><dt>Enquadramento</dt><dd>Plano americano, técnico de costas ou de perfil (sem rosto identificável), com a máquina em primeiro plano. Ao fundo, peças cortadas esperando em um palete — a solda está parada sem prejudicar ninguém.</dd><dt>Luz e cor</dt><dd>Luz natural lateral entrando por janelas altas do galpão; cores de segurança visíveis.</dd><dt>Precisa aparecer</dt><dd>Cadeado e etiqueta de bloqueio (LOTO) no seccionador; EPI completo; etiqueta "OM-0418 · Preventiva 4 h".</dd><dt>Evitar</dt><dd>Arco elétrico aberto, máquina energizada durante a intervenção, marcas comerciais.</dd><dt>Prompt (IA)</dt><dd class="prompt">Maintenance technician seen from behind performing preventive maintenance on an industrial MIG welding cell, access panel open, lockout tagout padlock and red tag on the disconnect switch, tablet showing a maintenance checklist, full PPE, pallet of cut steel parts waiting in the background, side natural light from high factory windows, realistic documentary photo, no faces, no logos</dd></dl>
+        </div>
+        <figcaption>Figura 4. Para a Gestão de Manutenção, a preventiva é uma ordem como as outras: entra no APS como uma restrição de capacidade e pode ser encaixada onde menos prejudica as entregas.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ARQUITETURA -->
+<section>
+  <div class="wrap narrow">
+    <span class="sec-label">Visão de conjunto</span>
+    <h2>A arquitetura é uma conversa entre processos</h2>
+    <p>Nenhum dos sistemas resolve sozinho. A EBOM nasce no PLM, a MBOM alimenta o ERP e o MRP, o APS programa a fábrica, o MES registra o que realmente aconteceu e esse dado volta para o planejamento. Como resumiu a palestra, o valor está na continuidade da informação, não em cada sistema isolado (Schulze, 2026). A pesquisa sobre ETO chega a conclusão semelhante: o replanejamento eficaz depende de um sistema de planejamento colaborativo e integrado, tanto entre níveis da organização quanto entre as ferramentas usadas (Theradapuzha Mathew, 2024).</p>
+    <div class="arch">
+      <div class="c">CLIENTE</div><i>›</i><div>COMERCIAL<br>CRM</div><i>›</i><div>ENGENHARIA<br>PLM · EBOM</div><i>›</i><div>ERP<br>MBOM · MRP</div><i>›</i><div>PLANEJAMENTO<br>APS</div><i>›</i><div>EXECUÇÃO<br>MES</div><i>›</i><div>MÁQUINAS +<br>PESSOAS</div>
+    </div>
+    <div class="loop"></div>
+    <div class="loop-t">↩ Os dados reais da execução voltam para o planejamento e a gestão</div>
+
+    <h3>O que deu mais trabalho do que a tecnologia</h3>
+    <p>A palestra listou três aprendizados de implementação (Schulze, 2026), e os casos acima mostram cada um deles:</p>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #F2C46B"><h4>1. Cadastro</h4><p>BOM, roteiros, tempos, recursos, códigos e regras. Sem dado mestre confiável, o plano parece preciso, mas já nasce errado. No simulador, um tempo de corte errado muda a melhor sequência.</p></div>
+      <div class="card" style="border-top:4px solid #9FD9DE"><h4>2. Disciplina</h4><p>Apontar início, fim, quantidade, parada e causa. Sem essa rotina, o sistema registra uma fábrica imaginada. O APS reprograma a partir do que o MES informa.</p></div>
+      <div class="card" style="border-top:4px solid var(--teal)"><h4>3. Pessoas e decisões</h4><p>O sistema mostra o desvio, mas alguém precisa ter autoridade para decidir a prioridade e o prazo e acompanhar. No caso 2, quem aprova a hora extra ou o frete expresso?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARES -->
+<section>
+  <div class="wrap narrow">
+    <span class="sec-label">Para conhecer</span>
+    <h2>Softwares de APS no mercado</h2>
+    <div class="tbl-scroll"><table>
+      <tr><th>Software</th><th>O que a documentação destaca</th></tr>
+      <tr><td>Siemens Opcenter APS (antigo Preactor)</td><td>Planejamento de capacidade e sequenciamento detalhado com restrições de mão de obra, ferramentas, materiais e prioridades (Siemens, s.d.b).</td></tr>
+      <tr><td>SAP S/4HANA PP/DS</td><td>Planejamento e programação de produtos críticos e recursos gargalo, considerando recursos e componentes disponíveis (SAP, s.d.).</td></tr>
+      <tr><td>DELMIA Ortems</td><td>Planejamento de carga, simulação de cenários e programação de curto prazo com capacidade finita (Dassault Systèmes, s.d.).</td></tr>
+      <tr><td>TOTVS APS (Datasul)</td><td>Cálculo de materiais, carga de máquinas e sequenciamento com capacidade finita, integrado a Estoque e Compras (TOTVS, s.d.).</td></tr>
+      <tr><td>frePPLe Community</td><td>Código aberto, bom para experimentar em sala o planejamento com restrições de material e capacidade (frePPLe, s.d.).</td></tr>
+    </table></div>
+    <p style="font-size:15px;color:var(--muted)">Para a disciplina, o frePPLe permite repetir o Caso 1 com dados próprios e comparar com a solução manual.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap narrow quiz">
+    <span class="sec-label">Fixação</span>
+    <h2>Teste rápido</h2>
+    <div id="quizbox"></div>
+
+    <h3>Para discutir em grupo</h3>
+    <details><summary>1. Se a EBOM está correta, por que a fábrica ainda erra?</summary><p>Pense no que a EBOM não informa: matéria-prima bruta, consumíveis, sequência de montagem e subconjuntos que só existem no chão de fábrica. Onde cada uma dessas ausências vira um problema concreto?</p></details>
+    <details><summary>2. Quem deve ser o dono da MBOM: Engenharia de Produto, Engenharia de Processos ou PCP?</summary><p>Considere quem conhece o processo, quem responde pela mudança e quem sofre quando a estrutura está errada. A resposta muda numa empresa com 30 ou com 3 mil pessoas?</p></details>
+    <details><summary>3. Vale a pena comprar um APS numa fábrica sem apontamento confiável?</summary><p>Relacione com a sequência processo, cadastro, disciplina, dados, integração e automação. O que o APS faria com dados que descrevem uma fábrica imaginada?</p></details>
+    <details><summary>4. No Caso 1, o APS indicou “A primeiro”. O que você perguntaria antes de aceitar?</summary><p>Os tempos do roteiro são reais ou estimados? O prazo de A é contratual ou negociável? Existe outro critério (margem, cliente estratégico, multa) que o modelo não conhece?</p></details>
+
+    <h3>Glossário</h3>
+    <dl class="glos">
+      <dt>ETO</dt><dd>Engineer-to-Order: projetar, comprar e fabricar a partir do pedido do cliente.</dd>
+      <dt>MTS / ATO / MTO</dt><dd>Fabricar para estoque, montar sob pedido e fabricar sob pedido.</dd>
+      <dt>BOM</dt><dd>Bill of Materials: lista estruturada de materiais e componentes de um produto.</dd>
+      <dt>EBOM</dt><dd>BOM de engenharia: o produto como projetado, organizado por função.</dd>
+      <dt>MBOM</dt><dd>BOM de manufatura: o produto como construído, organizado por sequência e posto.</dd>
+      <dt>Roteiro / BOP</dt><dd>Sequência de operações, recursos e tempos para fabricar cada item da MBOM.</dd>
+      <dt>PLM</dt><dd>Product Lifecycle Management: sistema que gerencia projeto, revisões e EBOM.</dd>
+      <dt>ERP / MRP</dt><dd>Sistema de gestão integrada e seu cálculo de necessidades de materiais.</dd>
+      <dt>APS</dt><dd>Planejamento e programação avançados, com capacidade finita.</dd>
+      <dt>MES</dt><dd>Manufacturing Execution System: registra a execução real no chão de fábrica.</dd>
+      <dt>ECO / revisão</dt><dd>Engineering Change Order: ordem formal de alteração de projeto.</dd>
+      <dt>Capacidade finita</dt><dd>Programar respeitando o limite real de horas de cada recurso.</dd>
+      <dt>Gargalo</dt><dd>Recurso com menor capacidade relativa, que limita o fluxo do sistema.</dd>
+      <dt>Setup</dt><dd>Tempo de preparação de um recurso para mudar de uma operação para outra.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- SÍNTESE -->
+<section class="synth">
+  <div class="wrap narrow">
+    <span class="sec-label" style="color:#F2C46B">O que fica</span>
+    <h2>Cinco ideias para levar</h2>
+    <ol>
+      <li><b>EBOM é o que o produto é; MBOM é como ele é feito.</b> São duas visões do mesmo produto e precisam continuar sincronizadas.</li>
+      <li><b>A MBOM traz o que o projeto não vê:</b> matéria-prima bruta, consumíveis, kits e subconjuntos de posto. Sem ela, o MRP compra errado.</li>
+      <li><b>O APS troca a capacidade infinita pela real.</b> A data deixa de ser um desejo e passa a ser uma consequência da capacidade.</li>
+      <li><b>Em ETO, replanejar é rotina.</b> O valor está em saber cedo o que foi afetado e por quê.</li>
+      <li><b>A tecnologia acelera, mas a direção vem do processo e da gestão.</b> Cadastro, disciplina e autoridade para decidir vêm antes do software.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap narrow" style="padding:48px 24px">
+    <span class="sec-label">Referências</span>
+    <p class="refs-note">Referências citadas no texto, em ordem alfabética, conforme a ABNT NBR 6023:2018. Os casos e números da página são simulados e não vêm destas fontes.</p>
+    <ol class="refs">
+      <li>BHALLA, S.; ALFNES, E.; HVOLBY, H.-H. Tools and practices for tactical delivery date setting in engineer-to-order environments: a systematic literature review. <i>International Journal of Production Research</i>, v. 61, n. 7, p. 2339-2371, 2023. DOI: <a href="https://doi.org/10.1080/00207543.2022.2057256">10.1080/00207543.2022.2057256</a>.</li>
+      <li>DASSAULT SYSTÈMES. <b>DELMIA Ortems</b>: manufacturing planner. [S. l.], [s.d.]. Disponível em: <a href="https://www.3ds.com/products/delmia/ortems/manufacturing-planner">https://www.3ds.com/products/delmia/ortems/manufacturing-planner</a>. Acesso em: 28 nov. 2026.</li>
+      <li>FREPPLE. <b>frePPLe</b>: open source supply chain planning. [S. l.], [s.d.]. Repositório GitHub. Disponível em: <a href="https://github.com/frePPLe/frePPLe">https://github.com/frePPLe/frePPLe</a>. Acesso em: 28 nov. 2026.</li>
+      <li>INFOR. <b>APS overview</b>. CloudSuite Industrial (SyteLine) documentation. [S. l.], [s.d.]. Disponível em: <a href="https://docs.infor.com/csi/10.x/en-us/csbiolh/inventory_user_cl_sl/lsm1454144402967.html">https://docs.infor.com/csi/10.x/en-us/csbiolh/inventory_user_cl_sl/lsm1454144402967.html</a>. Acesso em: 28 nov. 2026.</li>
+      <li>NEUMANN, A.; HAJJI, A.; REKIK, M.; PELLERIN, R. Genetic algorithms for planning and scheduling engineer-to-order production: a systematic review. <i>International Journal of Production Research</i>, v. 62, n. 8, p. 2888-2917, 2024.</li>
+      <li>PINEDO, M. L. <b>Scheduling</b>: theory, algorithms, and systems. 6. ed. Cham: Springer, 2022. DOI: <a href="https://doi.org/10.1007/978-3-031-05921-6">10.1007/978-3-031-05921-6</a>.</li>
+      <li>PTC. <b>eBOM vs. mBOM vs. sBOM</b>: strengthening the digital thread. [S. l.], 13 jul. 2023. Disponível em: <a href="https://www.ptc.com/en/blogs/plm/ebom-vs-mbom-vs-sbom">https://www.ptc.com/en/blogs/plm/ebom-vs-mbom-vs-sbom</a>. Acesso em: 28 nov. 2026.</li>
+      <li>SAP. <b>Production Planning and Detailed Scheduling (PP/DS)</b>. SAP S/4HANA Help Portal. [S. l.], [s.d.]. Disponível em: <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f899ce30af9044299d573ea30b533f1c/4133c95360267614e10000000a174cb4-1590.html">help.sap.com</a>. Acesso em: 28 nov. 2026.</li>
+      <li>SCHULZE, G. <b>Palestra para estudantes de Engenharia de Produção</b>. Proferida na disciplina de Gestão de Manutenção (Prof. Alejandro Martins), curso de Engenharia de Produção, CEng, Universidade Federal de Pelotas. Pelotas, 27 nov. 2026. Apresentação on-line.</li>
+      <li>SIEMENS. <b>MBOM management</b>: keeping manufacturing aligned with product changes. Teamcenter Manufacturing blog, [S. l.], 24 ago. 2026. Disponível em: <a href="https://blogs.sw.siemens.com/teamcenter-manufacturing/2026/08/24/mbom-management-keeping-manufacturing-aligned-with-product-changes/">blogs.sw.siemens.com</a>. Acesso em: 28 nov. 2026.</li>
+      <li>SIEMENS. <b>Manufacturing bill of materials (MBOM)</b>. [S. l.], [s.d.a]. Disponível em: <a href="https://www.sw.siemens.com/en-US/technology/manufacturing-bill-of-materials-mbom/">https://www.sw.siemens.com/en-US/technology/manufacturing-bill-of-materials-mbom/</a>. Acesso em: 28 nov. 2026.</li>
+      <li>SIEMENS. <b>Advanced Planning and Scheduling (APS)</b>. [S. l.], [s.d.b]. Disponível em: <a href="https://www.siemens.com/pt-br/technology/advanced-planning-scheduling-aps/">https://www.siemens.com/pt-br/technology/advanced-planning-scheduling-aps/</a>. Acesso em: 28 nov. 2026.</li>
+      <li>STADTLER, H.; KILGER, C.; MEYR, H. (ed.). <b>Supply chain management and advanced planning</b>: concepts, models, software, and case studies. 5. ed. Berlin: Springer, 2015. DOI: <a href="https://doi.org/10.1007/978-3-642-55309-7">10.1007/978-3-642-55309-7</a>.</li>
+      <li>THERADAPUZHA MATHEW, N. <b>Digitalization for flexible and resilient production planning and scheduling in customer-driven manufacturing</b>. 2024. Tese (Licentiate in Engineering) – Department of Industrial and Materials Science, Chalmers University of Technology, Gotemburgo, 2024. Disponível em: <a href="https://research.chalmers.se/en/publication/542296">https://research.chalmers.se/en/publication/542296</a>. Acesso em: 28 nov. 2026.</li>
+      <li>THERADAPUZHA MATHEW, N.; JOHANSSON, B. Production planning and scheduling challenges in the engineer-to-order manufacturing segment: a literature study. <i>International Journal of Innovation, Management and Technology</i>, v. 14, n. 3, p. 80-87, 2023. DOI: <a href="https://doi.org/10.18178/ijimt.2023.14.3.942">10.18178/ijimt.2023.14.3.942</a>.</li>
+      <li>THERADAPUZHA MATHEW, N.; SVANBERG, M.; SJÖHOLM, J. et al. Digitalization for flexible and resilient production planning and scheduling in engineer-to-order manufacturing. <i>Procedia CIRP</i>, v. 120, p. 834-839, 2023. Trabalho apresentado na 56th CIRP Conference on Manufacturing Systems.</li>
+      <li>TOTVS. <b>Manufatura Linha Datasul</b>: APS – fluxo básico do módulo APS. Central de Atendimento TOTVS. [S. l.], [s.d.]. Disponível em: <a href="https://centraldeatendimento.totvs.com/hc/pt-br/articles/4414049651351-Manufatura-Linha-Datasul-APS-Fluxo-b%C3%A1sico-do-m%C3%B3dulo-APS">centraldeatendimento.totvs.com</a>. Acesso em: 28 nov. 2026.</li>
+    </ol>
+  </div>
+</footer>
+
+<footer class="institutional-footer">
+  <p>Material didático da disciplina de Gestão de Manutenção (Prof. Alejandro Martins), Engenharia de Produção, CEng – UFPel, elaborado a partir da palestra do engenheiro sênior Graseano Schulze, em Novembro de 2026. Casos e números simulados para fins de ensino.</p>
+</footer>
+
+<script>
+/* ---------- Destaque cruzado EBOM x MBOM ---------- */
+document.querySelectorAll('.node[data-p]').forEach(n=>{
+  n.addEventListener('mouseenter',()=>document.querySelectorAll('.node[data-p="'+n.dataset.p+'"]').forEach(x=>x.classList.add('hl')));
+  n.addEventListener('mouseleave',()=>document.querySelectorAll('.node.hl').forEach(x=>x.classList.remove('hl')));
+});
+
+/* ---------- Simulador APS ---------- */
+const RES=['Corte','Dobra','Solda','Montagem'];
+const ORD={A:{nome:'Forno A · FT-900',ops:[5,4,8,6],dueDay:3},B:{nome:'Forno B · FT-600',ops:[4,3,6,8],dueDay:4}};
+const DN=['Seg','Ter','Qua','Qui','Sex','Seg²','Ter²','Qua²','Qui²','Sex²','Seg³','Ter³'];
+const DFULL=['segunda','terça','quarta','quinta','sexta','segunda (sem. 2)','terça (sem. 2)','quarta (sem. 2)','quinta (sem. 2)','sexta (sem. 2)','segunda (sem. 3)','terça (sem. 3)'];
+const state={seq:'AB',mode:'fin',eng:false,comp:false,quebra:false,he:false};
+
+function blocks(s){
+  const b={Corte:[[8,10,'Manutenção']],Dobra:[],Solda:[],Montagem:[]};
+  if(s.quebra) b.Corte.push([24+8,24+16,'Quebra']);
+  return b;
+}
+function winLen(s,r){return (s.he&&r==='Montagem')?10:8;}
+function findSlot(busy,earliest,dur,wl){
+  for(let d=Math.floor(earliest/24);d<12;d++){
+    const ws=24*d+8,we=ws+wl;
+    let t=Math.max(earliest,ws),moved=true;
+    while(moved){moved=false;for(const [a,e] of busy){if(t<e&&t+dur>a){t=e;moved=true;}}}
+    if(t+dur<=we) return t;
+  }
+  return null;
+}
+function schedule(s){
+  const blk=blocks(s), busy={}, ops=[];
+  RES.forEach(r=>busy[r]=s.mode==='fin'?blk[r].map(x=>[x[0],x[1]]):[]);
+  for(const o of s.seq.split('')){
+    let ready = (o==='A'&&s.eng)? 24*2+8 : 0;
+    ORD[o].ops.forEach((dur,i)=>{
+      const r=RES[i];
+      let earliest=ready;
+      if(o==='B'&&r==='Montagem'&&s.comp) earliest=Math.max(earliest,24*4+10);
+      const st=findSlot(busy[r],earliest,dur,winLen(s,r));
+      const en=st+dur;
+      if(s.mode==='fin') busy[r].push([st,en]);
+      ops.push({o,r,st,en});
+      ready=en;
+    });
+  }
+  // conflitos (modo infinito)
+  if(s.mode==='inf'){
+    RES.forEach(r=>{
+      const list=ops.filter(x=>x.r===r);
+      const all=list.concat(blk[r].map(x=>({st:x[0],en:x[1],blk:true})));
+      list.forEach(x=>{ if(all.some(y=>y!==x&&x.st<y.en&&y.st<x.en)) x.conf=true; });
+    });
+  }
+  const fin={};
+  ['A','B'].forEach(o=>{fin[o]=Math.max(...ops.filter(x=>x.o===o).map(x=>x.en));});
+  return {ops,fin,blk};
+}
+function isLate(o,t){return Math.floor((t-0.001)/24)>ORD[o].dueDay;}
+function lateness(res){let late=0,sum=0;['A','B'].forEach(o=>{const d=Math.floor((res.fin[o]-0.001)/24)-ORD[o].dueDay;if(d>0){late++;sum+=d;}});return [late,sum,Math.max(res.fin.A,res.fin.B)];}
+function fmt(t){const d=Math.floor((t-0.001)/24);const h=Math.round(t-24*d);return DFULL[d]+', '+h+'h';}
+
+function causes(o,s,res){
+  const out=[];
+  if(!isLateO(o,res)) return out;
+  const tries=[['eng','liberação do desenho pela engenharia'],['comp','chegada do controlador'],['quebra','parada da máquina de corte']];
+  tries.forEach(([k,txt])=>{ if(s[k]){ const s2=Object.assign({},s,{[k]:false}); if(!isLateO(o,schedule(s2))) out.push(txt);} });
+  const s3=Object.assign({},s,{seq:s.seq==='AB'?'BA':'AB'});
+  if(!isLateO(o,schedule(s3))) out.push('sequência escolhida no corte (a outra ordem entregaria no prazo)');
+  if(!s.he && o==='B'){ const s4=Object.assign({},s,{he:true}); if(!isLateO(o,schedule(s4))) out.push('capacidade da montagem (a hora extra recuperaria o prazo)'); }
+  return out;
+}
+function isLateO(o,res){return Math.floor((res.fin[o]-0.001)/24)>ORD[o].dueDay;}
+
+function render(){
+  const res=schedule(state);
+  const maxEnd=Math.max(res.fin.A,res.fin.B);
+  const D=Math.max(5,Math.floor((maxEnd-0.001)/24)+1);
+  const W=D*10;
+  const pos=t=>{const d=Math.floor(t/24);const h=t-24*d-8;return (d*10+h)/W*100;};
+  let h='<div class="g-head"><div></div><div class="days">'+Array.from({length:D},(_,i)=>'<div>'+DN[i]+'</div>').join('')+'</div></div>';
+  RES.forEach(r=>{
+    h+='<div class="g-row"><div class="lab">'+r+'</div><div class="track">';
+    for(let i=0;i<D;i++){const he=state.he&&r==='Montagem';h+='<div class="day"><div class="off'+(he?' he':'')+'"></div></div>';}
+    res.blk[r].forEach(b=>{h+='<div class="bar-op blk" style="left:'+pos(b[0])+'%;width:'+((b[1]-b[0])/W*100)+'%" title="'+b[2]+'">'+(b[1]-b[0]>=4?b[2]:'')+'</div>';});
+    res.ops.filter(x=>x.r===r).forEach(x=>{
+      const w=(x.en-x.st)/W*100;
+      h+='<div class="bar-op '+x.o+(x.conf?' conf':'')+'" style="left:'+pos(x.st)+'%;width:'+w+'%" title="'+ORD[x.o].nome+' · '+r+' · '+DFULL[Math.floor(x.st/24)]+', '+(x.st%24)+'h–'+(x.en%24)+'h">'+x.o+' '+(x.en-x.st)+'h</div>';
+    });
+    h+='</div></div>';
+  });
+  document.getElementById('gantt').innerHTML=h;
+
+  let rh='';
+  ['A','B'].forEach(o=>{
+    const late=isLateO(o,res);
+    const dLate=Math.floor((res.fin[o]-0.001)/24)-ORD[o].dueDay;
+    let why='';
+    if(late&&state.mode==='fin'){const c=causes(o,state,res);why='<p><b>Por quê:</b> '+(c.length?c.join('; '):'combinação das restrições ativas; nenhuma mudança isolada resolve')+'.</p>';}
+    rh+='<div class="r-card '+(late?'late':'ok')+'"><div class="st2">'+(late?'Atrasado '+dLate+' dia(s) útil(eis)':'No prazo')+'</div><b>'+ORD[o].nome+'</b><p>Prazo: '+DFULL[ORD[o].dueDay]+' · Término previsto: <b>'+fmt(res.fin[o])+'</b></p>'+why+'</div>';
+  });
+  document.getElementById('result').innerHTML=rh;
+
+  const note=document.getElementById('note');
+  if(state.mode==='inf'){
+    const nconf=res.ops.filter(x=>x.conf).length;
+    note.className='mode-note warn';
+    note.innerHTML='<b>Capacidade infinita:</b> o plano ignora a manutenção, as paradas e a ocupação das máquinas. '+(nconf?nconf+' operação(ões) (contorno vermelho) disputam o mesmo recurso ao mesmo tempo. As datas parecem boas, mas a fábrica não consegue cumpri-las.':'Neste cenário não há sobreposição, mas o plano continua sem ver a manutenção e as paradas.');
+  } else {
+    note.className='mode-note';
+    const [l]=lateness(res);
+    note.innerHTML='<b>Capacidade finita:</b> cada operação só começa quando o recurso está livre, dentro do turno e sem interrupção. '+(l===0?'Os dois fornos cabem na semana.':'O APS mostra o atraso agora e indica a causa. Teste outra sequência ou uma alternativa.');
+  }
+  document.querySelectorAll('#segSeq button').forEach(b=>b.classList.toggle('on',b.dataset.v===state.seq));
+  document.querySelectorAll('#segMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===state.mode));
+  ['eng','comp','quebra','he'].forEach(k=>document.getElementById('c'+k.charAt(0).toUpperCase()+k.slice(1)).checked=state[k]);
+}
+document.querySelectorAll('#segSeq button').forEach(b=>b.onclick=()=>{state.seq=b.dataset.v;render();});
+document.querySelectorAll('#segMode button').forEach(b=>b.onclick=()=>{state.mode=b.dataset.v;render();});
+['eng','comp','quebra','he'].forEach(k=>{document.getElementById('c'+k.charAt(0).toUpperCase()+k.slice(1)).onchange=e=>{state[k]=e.target.checked;render();};});
+document.getElementById('btnBest').onclick=()=>{
+  state.mode='fin';
+  const cand=['AB','BA'].map(q=>({q,s:lateness(schedule(Object.assign({},state,{seq:q})))}));
+  cand.sort((x,y)=>x.s[0]-y.s[0]||x.s[1]-y.s[1]||x.s[2]-y.s[2]);
+  state.seq=cand[0].q;render();
+};
+document.getElementById('btnReset').onclick=()=>{Object.assign(state,{seq:'AB',mode:'fin',eng:false,comp:false,quebra:false,he:false});render();};
+render();
+
+/* ---------- Quiz ---------- */
+const Q=[
+ {p:'Qual estrutura responde “como e em que ordem o produto é fabricado”?',o:['EBOM','MBOM','Roteiro de vendas','Ficha técnica do cliente'],c:1,f:'A MBOM organiza o produto por sequência e posto e, junto com o roteiro, orienta a fabricação. A EBOM descreve o produto como projetado.'},
+ {p:'Por que o MRP clássico pode prometer uma data impossível?',o:['Porque não calcula materiais','Porque assume capacidade infinita dos recursos','Porque não usa lista de materiais','Porque só funciona em MTS'],c:1,f:'O MRP calcula as datas pelos tempos-padrão sem verificar se a máquina já está ocupada. O APS acrescenta a capacidade finita.'},
+ {p:'Qual destes itens normalmente aparece só na MBOM?',o:['Controlador de temperatura','Tolerância dimensional da chapa','Arame de solda e gás de proteção','Nível de revisão do desenho'],c:2,f:'Os consumíveis de processo não fazem parte da função do produto, mas precisam ser comprados e reservados. Por isso entram na MBOM.'},
+ {p:'No Caso 1, por que “B primeiro” (a operação mais curta) atrasa o forno A?',o:['Porque B tem mais horas de montagem','Porque o corte de A vai para terça e empurra a solda de 8 h, que precisa de um dia inteiro','Porque a manutenção é na sexta','Porque a dobra é o gargalo'],c:1,f:'A solda de A precisa de um dia inteiro sem interrupção. Quando o corte de A sai da segunda, a cadeia inteira de A anda um dia e passa do prazo de quinta.'},
+ {p:'Em ETO, qual é a pergunta que vem antes de “a máquina está livre?”',o:['Qual a cor do produto?','Quando a engenharia libera o desenho e quando chega o componente crítico?','Qual o preço de venda?','Quantos operadores há no RH?'],c:1,f:'Em ETO, a liberação de engenharia e o prazo dos componentes críticos costumam determinar a data mais cedo possível.'},
+ {p:'Segundo a palestra, o que deu mais trabalho do que a tecnologia?',o:['Escolher o fornecedor de software','Cadastro, disciplina de apontamento, pessoas e decisões','Comprar servidores','Treinar o uso do mouse'],c:1,f:'Sem dado mestre confiável, apontamento consistente e autoridade para decidir, o sistema só digitaliza um processo ruim.'},
+ {p:'Quando a engenharia emite uma revisão (ECO), o primeiro passo com integração é:',o:['Esperar o montador perceber a diferença','Comparar EBOM e MBOM para identificar kits, operações e compras afetados','Refazer o pedido do cliente','Desligar o APS'],c:1,f:'A comparação EBOM × MBOM transforma a revisão em uma lista de impactos, com MRP e APS recalculados a partir dela.'},
+ {p:'O que significa dizer que “a tecnologia é acelerador”?',o:['Que ela substitui o processo','Que ela amplia o que o processo já faz, para o bem ou para o mal','Que ela só serve para produção em massa','Que ela deixa a fábrica mais rápida em qualquer caso'],c:1,f:'A direção vem do processo e da gestão. Com um processo ruim, a tecnologia apenas acelera os erros.'}
+];
+const qb=document.getElementById('quizbox');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='qq';
+  d.innerHTML='<p>'+(i+1)+'. '+q.p+'</p>'+q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o+'</button>').join('')+'<div class="fb">'+q.f+'</div>';
+  d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    d.querySelectorAll('.opt').forEach(x=>{x.classList.remove('right','wrong');});
+    const j=+b.dataset.j; b.classList.add(j===q.c?'right':'wrong');
+    d.querySelector('.opt[data-j="'+q.c+'"]').classList.add('right');
+    d.querySelector('.fb').style.display='block';
+  });
+  qb.appendChild(d);
+});
+
+/* ---------- Corrida dos métodos ---------- */
+{
+const OR=[
+['P1','Forno FT-900',[5,4,8,6],3,40],['P2','Painel PC-22',[2,2,3,9],3,24],['P3','Forno FT-600',[4,3,6,8],6,48],
+['P4','Esteira ES-5',[6,5,7,4],6,64],['P5','Painel PC-15',[2,1,3,7],3,30],['P6','Estufa EST-2',[5,4,6,5],6,56],
+['P7','Forno FT-1200',[7,5,10,8],3,80],['P8','Coifa CF-3',[3,3,4,3],6,36],['P9','Silo SL-1',[6,4,9,5],6,72],['P10','Painel PC-30',[3,2,4,10],3,50]];
+const MR=['Corte','Dobra','Solda','Montagem'], SU=1.5;
+const DNm=['seg','ter','qua','qui','sex','seg','ter','qua','qui','sex','seg','ter','qua'];
+const DL=['Seg','Ter','Qua','Qui','Sex','Seg²','Ter²','Qua²','Qui²','Sex²','Seg³','Ter³','Qua³'];
+const hr=t=>{const d=Math.floor(t/8),h=8+(t-8*d);return DNm[d]+(d>4?' (sem. 2)':'')+' '+(h%1?Math.floor(h)+'h30':h+'h');};
+function sim(seq,blk){
+  const free=[0,0,0,0];let fam=null,setups=0;const ops=[],C={};
+  for(const j of seq){const o=OR[j];let prev=0;
+    for(let m=0;m<4;m++){let st=Math.max(free[m],prev);
+      if(m===0&&fam!==null&&fam!==o[3]){st=Math.max(free[0]+SU,prev);ops.push({j:-1,m:0,s:st-SU,e:st});setups++;}
+      if(m===0)fam=o[3];
+      const p=o[2][m];
+      for(const b of (blk[m]||[]))if(st<b[1]&&st+p>b[0])st=b[1];
+      ops.push({j,m,s:st,e:st+p});free[m]=st+p;prev=st+p;}
+    C[j]=prev;}
+  let late=0,tard=0;seq.forEach(j=>{const t=C[j]-OR[j][4];if(t>0){late++;tard+=t;}});
+  return {ops,C,late,tard,setups,mk:Math.max(...free),blk};
+}
+const cost=r=>r.tard*10+r.late*20+r.mk;
+let EV=0;
+function opt(fixed,rest,blk){let best=rest.slice(),br=sim(fixed.concat(best),blk),bc=cost(br),imp=true;EV++;
+  while(imp){imp=false;
+    for(let i=0;i<best.length;i++)for(let k=0;k<best.length;k++){if(i===k)continue;const c=best.slice();const [x]=c.splice(i,1);c.splice(k,0,x);
+      const r=sim(fixed.concat(c),blk);EV++;const cc=cost(r);if(cc<bc-1e-9){best=c;bc=cc;br=r;imp=true;}}}
+  return {seq:fixed.concat(best),r:br};}
+const FIFO=[...Array(10).keys()], EDD=FIFO.slice().sort((a,b)=>OR[a][4]-OR[b][4]);
+function mrpPlan(blk){const ops=[];FIFO.forEach(j=>{let t=0;OR[j][2].forEach((p,m)=>{ops.push({j,m,s:t,e:t+p});t+=p;});});
+  let conc=0;for(let m=0;m<4;m++){const ev=[];ops.filter(o=>o.m===m).forEach(o=>{ev.push([o.s,1],[o.e,-1]);});ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let c=0;ev.forEach(e=>{c+=e[1];conc=Math.max(conc,c);});}
+  return {ops,blk,conc};}
+const DESC={
+ none:'Duas semanas de turno único (8 h/dia), sem paradas. Os 10 pedidos chegaram na ordem O1 a O10, cada um com seu prazo.',
+ prev:'A célula de solda precisa de uma preventiva de 4 h nesta quinzena. Na planilha, o horário é fixo: terça às 8h. O APS otimizado pode escolher a janela.',
+ quebra:'O corte quebra na quarta às 12h e fica 6 h de turno parado (até quinta às 10h). Ninguém sabia disso quando a programação foi feita.'};
+let R=null;
+function compute(sc){
+  EV=0;const t0=performance.now();let blk={},extra='';
+  const res={};
+  if(sc==='prev'){blk={2:[[8,12]]};
+    res.man=sim(FIFO,blk);res.edd=sim(EDD,blk);
+    let best=null;for(let w=0;w<=76;w+=2){const o=opt([],EDD,{2:[[w,w+4]]});const c=cost(o.r);if(!best||c<best.c)best={w,c,o};}
+    res.opt=best.o.r;extra='janela escolhida para a preventiva: '+hr(best.w)+' às '+hr(best.w+4).split(' ').pop();res.win=best.w;
+  } else if(sc==='quebra'){blk={0:[[20,26]]};
+    res.man=sim(FIFO,blk);res.edd=sim(EDD,blk);
+    const base=opt([],EDD,{});const pre=base.seq.filter(j=>base.r.ops.find(x=>x.j===j&&x.m===0).s<20);
+    const rest=EDD.filter(j=>!pre.includes(j));res.opt=opt(pre,rest,blk).r;res.pre=pre.length;
+  } else {res.man=sim(FIFO,{});res.edd=sim(EDD,{});res.opt=opt([],EDD,{}).r;}
+  res.mrp=mrpPlan(blk);res.ms=performance.now()-t0;res.ev=EV;res.extra=extra;res.sc=sc;
+  return res;
+}
+const LANES=[['man','Planilha','ordem de chegada (FIFO), capacidade real'],['mrp','MRP clássico','capacidade infinita: o que ele promete'],['edd','APS com regra','prazo mais cedo primeiro (EDD)'],['opt','APS otimizado','busca local sobre a sequência']];
+let HM=88;
+function laneHTML(k,r){
+  const W=x=>(x/HM*100)+'%';
+  let rows='';
+  for(let m=0;m<4;m++){
+    let bars='';
+    (r.blk[m]||[]).forEach(b=>bars+='<div class="mb blk" style="left:'+W(b[0])+';width:'+W(b[1]-b[0])+'" title="Parada"></div>');
+    r.ops.filter(o=>o.m===m).forEach(o=>{
+      let cls,lab='',tt;
+      if(o.j<0){cls='su';tt='Setup no corte';}
+      else{const late=k!=='mrp'&&r.C[o.j]>OR[o.j][4];cls=k==='mrp'?'mrp':(late?'late':'ok');lab=(o.e-o.s>=3?OR[o.j][0]:'');tt=OR[o.j][0]+' · '+OR[o.j][1]+' · '+MR[m]+' · '+hr(o.s)+' – '+hr(o.e)+(k!=='mrp'?' · prazo '+hr(OR[o.j][4]):'');}
+      bars+='<div class="mb '+cls+'" style="left:'+W(o.s)+';width:'+W(o.e-o.s)+'" title="'+tt+'">'+lab+'</div>';
+    });
+    rows+='<div class="mg-row"><div class="l">'+MR[m]+'</div><div class="t" style="--d:'+(8/HM*100)+'%">'+bars+'</div></div>';
+  }
+  const days=Math.round(HM/8);
+  return '<div class="mg"><div class="mg-in"><div class="mg-days" style="grid-template-columns:repeat('+days+',1fr)">'+DL.slice(0,days).map(d=>'<div>'+d+'</div>').join('')+'</div>'+rows+'<div class="veil" data-veil style="left:calc(74px + (100% - 74px))"></div><div class="phead" data-ph style="display:none"></div></div></div>';
+}
+function chips(k,r){
+  if(k==='mrp') return '<span class="chip good">10/10 no prazo · no papel</span><span class="chip bad">até '+r.conc+' pedidos na mesma máquina ao mesmo tempo</span>';
+  const ok=10-r.late;
+  return '<span class="chip '+(ok===10?'good':ok>=8?'':'bad')+'" data-ok>'+ok+'/10 no prazo</span><span class="chip'+(r.tard>0?' bad':' good')+'">atraso total '+String(r.tard).replace('.',',')+' h</span><span class="chip">'+r.setups+' setups</span>';
+}
+function kpis(){
+  const M=[['man','Planilha','#8A8F98'],['mrp','MRP (no papel)','rgba(45,95,138,.35)'],['edd','APS regra','#6E9BC4'],['opt','APS otimizado','var(--green)']];
+  const defs=[
+   ['Pedidos entregues no prazo','de 10 · maior é melhor',r=>r.conc!==undefined?10:10-r.late,true,10,v=>v+'/10'],
+   ['Atraso total','horas de turno · menor é melhor',r=>r.conc!==undefined?0:r.tard,false,null,v=>String(v).replace('.',',')+' h'],
+   ['Setups no corte','trocas de espessura · menor é melhor',r=>r.conc!==undefined?null:r.setups,false,null,v=>v],
+   ['Última ordem concluída','horas de turno desde segunda 8h · menor é melhor',r=>r.conc!==undefined?null:r.mk,false,null,v=>String(v).replace('.',',')+' h']];
+  return defs.map(([t,sub,f,hi,mx,fm])=>{
+    const vals=M.map(m=>f(R[m[0]]));const real=vals.filter((v,i)=>v!==null&&M[i][0]!=='mrp');
+    const max=mx||Math.max(...vals.filter(v=>v!==null),1);const best=hi?Math.max(...real):Math.min(...real);
+    return '<div class="kpi"><h6>'+t+' <small>'+sub+'</small></h6>'+M.map((m,i)=>{const v=vals[i];if(v===null)return '';
+      const isB=m[0]!=='mrp'&&v===best;const bg=m[0]==='mrp'?'repeating-linear-gradient(45deg,rgba(45,95,138,.35),rgba(45,95,138,.35) 4px,rgba(45,95,138,.15) 4px,rgba(45,95,138,.15) 8px)':m[2];
+      return '<div class="kr'+(isB?' best':'')+'"><span>'+m[1]+'</span><div class="bk"><i data-w="'+(Math.max(v,0.0001)/max*100)+'%" style="width:0;background:'+bg+'"></i></div><span class="v">'+fm(v)+(isB?' ✓':'')+'</span></div>';}).join('')+'</div>';
+  }).join('');
+}
+function raceRender(sc){
+  R=compute(sc);
+  HM=Math.max(88,Math.ceil(Math.max(R.man.mk,R.edd.mk,R.opt.mk)/8)*8);
+  document.getElementById('scenDesc').textContent=DESC[sc];
+  document.getElementById('lanes').innerHTML=LANES.map(([k,n,sub])=>'<div class="lane" data-k="'+k+'"><div class="lane-h"><h5>'+n+'<small>'+sub+'</small></h5><div class="chips">'+chips(k,R[k])+'</div></div>'+laneHTML(k,R[k])+'</div>').join('');
+  document.querySelectorAll('[data-veil]').forEach(v=>v.style.left='100%');
+  document.getElementById('kpis').innerHTML=kpis();
+  requestAnimationFrame(()=>document.querySelectorAll('.kr i').forEach(i=>i.style.width=i.dataset.w));
+  const o=R.opt,m=R.man;
+  let txt='<b>Leitura:</b> com os mesmos pedidos e as mesmas máquinas, a planilha entrega <b>'+(10-m.late)+'/10</b> no prazo e o APS otimizado entrega <b>'+(10-o.late)+'/10</b>, com '+(m.setups-o.setups)+' setup(s) a menos no corte. O MRP promete 10/10, mas seu plano coloca até '+R.mrp.conc+' pedidos na mesma máquina ao mesmo tempo. ';
+  if(sc==='prev') txt+='O APS colocou a preventiva da solda na '+R.extra.replace('janela escolhida para a preventiva: ','')+', enquanto a solda ainda espera o primeiro corte; a planilha, presa à terça às 8h, interrompe o fluxo. ';
+  if(sc==='quebra') txt+='Depois da quebra, o APS manteve as '+R.pre+' ordens já iniciadas no corte e reprogramou as demais; a planilha e a regra fixa apenas empurraram tudo para frente. ';
+  txt+='Para isso, o otimizador avaliou <b>'+R.ev.toLocaleString('pt-BR')+'</b> sequências em <b>'+Math.max(1,Math.round(R.ms))+' ms</b> neste navegador.';
+  document.getElementById('insight').innerHTML=txt;
+  document.querySelectorAll('#segScen button').forEach(b=>b.classList.toggle('on',b.dataset.v===sc));
+}
+let anim=null;
+function play(){
+  if(anim)cancelAnimationFrame(anim);
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur=reduce?1:6000,t0=performance.now();
+  const lanes=[...document.querySelectorAll('.lane')];
+  const step=now=>{
+    const f=Math.min(1,(now-t0)/dur),t=f*HM;
+    lanes.forEach(L=>{const k=L.dataset.k,r=R[k];
+      const pct=f*100;
+      const v=L.querySelector('[data-veil]'),ph=L.querySelector('[data-ph]');
+      v.style.left='calc(74px + (100% - 74px) * '+f+')';ph.style.display=f<1?'block':'none';ph.style.left='calc(74px + (100% - 74px) * '+f+')';
+      if(k!=='mrp'){const c=L.querySelector('[data-ok]');const done=Object.keys(r.C).filter(j=>r.C[j]<=t);const ok=done.filter(j=>r.C[j]<=OR[j][4]).length;
+        c.textContent=(f<1?ok+' entregues no prazo · '+done.length+'/10 concluídos':(10-r.late)+'/10 no prazo');}
+    });
+    if(f<1)anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+document.querySelectorAll('#segScen button').forEach(b=>b.onclick=()=>{raceRender(b.dataset.v);});
+document.getElementById('btnPlay').onclick=play;
+raceRender('none');
+}
+
+</script>
+</body>
+</html>
